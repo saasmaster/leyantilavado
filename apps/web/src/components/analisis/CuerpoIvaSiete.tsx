@@ -35,13 +35,13 @@ export function CuerpoIvaSiete() {
       <Seccion
         id="que-dice"
         titulo="Qué dice exactamente"
-        descripcion="Iniciativa de Ley de Ingresos 2027, artículo 25, fracción XVIII."
+        descripcion="Ley de Ingresos de la Federación para 2027, artículo 25, fracción XVIII."
       >
         <div className="prosa">
           <p>
             Lo primero que conviene saber es dónde vive: <strong>no es una reforma a la Ley del IVA</strong>,
             sino una facilidad dentro de la Ley de Ingresos. Las leyes de ingresos rigen un solo año, así
-            que el esquema tendría que volver a aprobarse cada ejercicio para seguir existiendo. Así lo
+            que el esquema tendría que volver a aprobarse cada año para seguir existiendo. Así lo
             dice la fracción:
           </p>
           <ul>
@@ -64,8 +64,8 @@ export function CuerpoIvaSiete() {
               más que el límite del RESICO, dejas la opción al mes siguiente.
             </li>
             <li>
-              Las <strong>personas físicas</strong> que opten no estarían obligadas a llevar contabilidad
-              por esas operaciones, aunque sí a conservar los comprobantes de lo que cobraron.
+              Las <strong>personas físicas</strong> que opten no están obligadas a llevar contabilidad
+              por esas operaciones.
             </li>
           </ul>
         </div>
@@ -150,8 +150,8 @@ export function CuerpoIvaSiete() {
           <p>
             Alimentos, medicinas y otros bienes a tasa 0 % no generan IVA a cargo; con la mecánica
             normal casi siempre tienes saldo a favor. La fracción calcula el {TASA_OPCIONAL} % sobre las
-            contraprestaciones «gravadas», y la tasa 0 % es, técnicamente, un acto gravado. La iniciativa
-            no aclara si se incluiría. En cualquier lectura, si tus ventas son a tasa 0 %, no hay
+            contraprestaciones «gravadas», y la tasa 0 % es, técnicamente, un acto gravado. La ley no
+            aclara si se incluye. En cualquier lectura, si tus ventas son a tasa 0 %, no hay
             escenario en que optar te convenga.
           </p>
 
@@ -163,7 +163,7 @@ export function CuerpoIvaSiete() {
             más que los {pesosExactos(ivaOpcional(HONORARIOS))} que pagarías con la opción.
           </p>
         </div>
-        <Nota tono="atencion" titulo="Una pregunta que la iniciativa deja abierta" className="mt-4">
+        <Nota tono="atencion" titulo="Una pregunta que la ley deja abierta" className="mt-4">
           <p>
             La fracción sólo dice que «únicamente disminuirán» lo retenido, y que los pagos son
             definitivos. No dice qué pasa con los {pesosExactos(excedenteRetencion(HONORARIOS))} de
@@ -194,8 +194,7 @@ export function CuerpoIvaSiete() {
         <div className="prosa">
           <p>
             Nada cambia. Es una forma de pagar IVA: no mueve qué operaciones son vulnerables ni sus
-            umbrales, y los comprobantes siguen siendo obligatorios —la propia fracción exige conservar
-            los de lo cobrado—.
+            umbrales.
           </p>
           <p>
             Un recordatorio que sí aplica: la opción se calcula sobre lo efectivamente cobrado, y cobrar

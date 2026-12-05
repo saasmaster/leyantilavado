@@ -113,7 +113,7 @@ export default function Calendario() {
             ? ([{ texto: `${ESTIMADOS} estimadas`, tono: 'ambar' }] as const)
             : []),
         ]}
-        respuestaDirecta="El Acuerdo 115/2026 entra en vigor el 30 de noviembre de 2026 y escalona el resto: metodología de riesgos, manual y expedientes el 1 de marzo de 2027; mecanismos automatizados el 1 de junio de 2027; el ejercicio 2027 como primer periodo de capacitación; el 2028 como primero de auditoría, con dictamen a más tardar el último día hábil de marzo de 2029. Las resoluciones de formatos de la UIF (DOF 24-09-2026) añaden tres fechas: nuevo formato de alta y registro el 1 de febrero de 2027; aviso de 24 horas y formatos nuevos de avisos e informes el 1 de junio de 2027; y fin de los formatos anteriores el 30 de junio de 2027."
+        respuestaDirecta="El Acuerdo 115/2026 está en vigor desde el 30 de noviembre de 2026 y escalona el resto: metodología de riesgos, manual y expedientes el 1 de marzo de 2027; mecanismos automatizados el 1 de junio de 2027; el ejercicio 2027 como primer periodo de capacitación; el 2028 como primero de auditoría, con dictamen a más tardar el último día hábil de marzo de 2029. Las resoluciones de formatos de la UIF (DOF 24-09-2026) añaden tres fechas: nuevo formato de alta y registro el 1 de febrero de 2027; aviso de 24 horas y formatos nuevos de avisos e informes el 1 de junio de 2027; y fin de los formatos anteriores el 30 de junio de 2027."
         entradilla={DESCRIPCION}
       />
 
@@ -228,7 +228,7 @@ export default function Calendario() {
           href="/herramientas/plan-30-noviembre"
           className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] bg-white px-5 font-medium text-[var(--color-marino)] transition-transform duration-200 hover:-translate-y-0.5"
         >
-          Ver qué tener listo antes del 30 de noviembre
+          Ver tu plan del Acuerdo 115/2026, fecha por fecha
           <ArrowRight aria-hidden className="size-4" />
         </Link>
       </div>

@@ -4,8 +4,8 @@ import { formatearFechaLarga } from '@leyantilavado/rules-engine';
 import { Insignia } from '@leyantilavado/ui';
 import { JsonLd } from '@/components/contenido';
 import { EncabezadoPagina } from '@/components/inicio/comun';
-import { EstadoPropuesta } from '@/components/analisis/EstadoPropuesta';
-import { ANALISIS, ULTIMO_ANALISIS } from '@/content/analisis';
+import { EstadoPublicacion } from '@/components/analisis/EstadoPublicacion';
+import { ACTUALIZADO_ANALISIS, ANALISIS } from '@/content/analisis';
 import { construirMetadata, jsonLdMigaDePan } from '@/lib/sitio';
 
 const MIGA = [
@@ -16,7 +16,7 @@ const MIGA = [
 export const metadata: Metadata = construirMetadata({
   titulo: 'Análisis: reformas explicadas con el texto oficial',
   descripcion:
-    'RESICO, IVA del 7 % y la Ley de Economía Digital, leídos en la iniciativa y no en el titular. Qué proponen, qué sigue igual y qué toca a la Ley Antilavado.',
+    'RESICO, IVA del 7 % y Ley de Economía Digital, leídos en el texto publicado y no en el titular. Qué cambia, desde cuándo y qué toca a la Ley Antilavado.',
   ruta: '/analisis',
 });
 
@@ -36,12 +36,12 @@ export default function PaginaAnalisis() {
       <EncabezadoPagina
         miga={MIGA}
         titulo="Análisis"
-        entradilla="Qué proponen las reformas, leído en el texto oficial y no en el titular. Cada análisis cita la iniciativa y el artículo, dice qué está aprobado y qué no, y declara lo que el texto deja sin resolver."
-        actualizado={formatearFechaLarga(ULTIMO_ANALISIS)}
+        entradilla="Qué cambian las reformas, leído en el texto oficial y no en el titular. Cada análisis cita el artículo, dice desde cuándo rige y declara lo que el texto deja sin resolver."
+        actualizado={formatearFechaLarga(ACTUALIZADO_ANALISIS)}
       />
 
       <div className="contenedor-app pb-16">
-        <EstadoPropuesta className="mt-2" />
+        <EstadoPublicacion className="mt-2" />
         <ol className="mt-8 flex flex-col divide-y divide-[var(--color-borde)] border-y border-[var(--color-borde)]">
           {ordenados.map((a) => (
             <li key={a.slug} className="py-8">

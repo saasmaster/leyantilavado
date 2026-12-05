@@ -1,19 +1,14 @@
 /**
- * Análisis: reformas propuestas, leídas en su texto oficial.
+ * Análisis: reformas del Paquete Económico 2027, leídas en su texto oficial.
  *
- * ── Por qué existe esta sección, y su regla ────────────────────────────────
+ * Nacieron el 11-sep-2026 como análisis de iniciativas y se actualizaron el
+ * 4-dic-2026 contra los textos publicados: Ley de Economía Digital (DOF
+ * 4-nov), Ley de Ingresos 2027 y reforma a la LISR (DOF 13-nov) y Acuerdo
+ * 177/2026 de Hacienda (DOF 27-nov).
  *
- * Cuando se anuncia una reforma circulan cien resúmenes y casi ninguno cita el
- * artículo. Al preparar estos tres, dos fuentes secundarias se contradecían
- * entre sí —una ubicaba el RESICO en artículos que no existen en la ley
- * vigente; otra negaba el IVA del 7 % que los Criterios de Hacienda sí
- * anuncian— y la prensa vendía como «pagos digitales obligatorios» una
- * iniciativa cuyo artículo 11 dice «podrán».
- *
- * La regla, entonces, es la del resto del sitio: cada afirmación sale del
- * documento oficial y se cita por artículo; lo que es propuesta se dice que es
- * propuesta; y lo que el texto no resuelve se declara como pregunta abierta en
- * vez de rellenarse con una suposición.
+ * La regla es la del resto del sitio: cada afirmación sale del documento
+ * oficial y se cita por artículo; lo que todavía no se ha publicado se dice
+ * que falta; y lo que el texto no resuelve se declara como pregunta abierta.
  *
  * Las cifras fiscales viven aquí, una sola vez, con su fuente. No son del
  * corpus de la LFPIORPI —son de otra ley— y por eso no están en el motor.
@@ -50,46 +45,39 @@ export interface Analisis {
   }[];
 }
 
-/* ── Fechas del proceso legislativo ───────────────────────────────────────── */
+/* ── Fechas de publicación ────────────────────────────────────────────────── */
 
 /**
- * Presentación: Gaceta Parlamentaria del 8 de septiembre de 2026.
- * Plazos de aprobación: Ley Federal de Presupuesto y Responsabilidad
- * Hacendaria, art. 42, fr. IV. Vigencia propuesta: artículo único transitorio
- * de la iniciativa que reforma la LISR.
+ * DOF: Ley de Economía Digital el 4-nov (en vigor al día siguiente); Ley de
+ * Ingresos 2027 y reforma a la LISR el 13-nov (en vigor el 1-ene-2027);
+ * Acuerdo 177/2026 de Hacienda el 27-nov.
  */
-export const CALENDARIO_LEGISLATIVO = {
+export const PUBLICACION = {
   presentacion: '2026-09-08',
-  diputados: '2026-10-20',
-  senado: '2026-10-31',
-  vigorPropuesto: '2027-01-01',
+  economiaDigital: '2026-11-04',
+  economiaDigitalVigor: '2026-11-05',
+  paquete: '2026-11-13',
+  paqueteVigor: '2027-01-01',
+  acuerdo177: '2026-11-27',
 } as const;
 
-/**
- * Votaciones del Congreso, al 3 de noviembre de 2026. Fechas tomadas de la
- * prensa: ninguno de los decretos estaba en el DOF (revisado hasta el 31 de
- * octubre), así que no hay texto final contra el cual contrastar. Se
- * actualizan al publicarse.
- */
-export const VOTACIONES = {
-  economiaDigital: { diputados: '2026-10-06', senado: '2026-10-20' },
-  leyIngresos: { senado: '2026-10-27' },
-  lisr: { diputados: '2026-10-14', senado: '2026-10-27' },
-} as const;
+/** Día en que los análisis se contrastaron con los textos publicados. */
+export const ACTUALIZADO_ANALISIS = '2026-12-04';
 
-/* ── RESICO: vigente y propuesto ──────────────────────────────────────────── */
+/* ── RESICO: 2026 y 2027 ──────────────────────────────────────────────────── */
 
 /**
- * Vigente: LISR, arts. 113-E, 113-F, 113-J y 206.
- * Propuesto: iniciativa que reforma la LISR (Gaceta, 8-sep-2026, Anexo E).
+ * `limite2026`: LISR vigente hasta el 31-dic-2026, arts. 113-E y 206.
+ * `limite2027`: decreto de reforma a la LISR (DOF 13-nov-2026), en vigor el
+ * 1-ene-2027.
  *
- * Las tasas NO cambian: la exposición de motivos dice que la propuesta sólo
- * lleva a 5,000,000 el monto máximo al que aplica la tasa del 2.50 %.
+ * Las tasas NO cambian: el decreto sólo lleva a 5,000,000 el monto máximo al
+ * que aplica la tasa del 2.50 %.
  */
 export const RESICO = {
-  fisicas: { limiteVigente: 3_500_000, limitePropuesto: 5_000_000 },
-  morales: { limiteVigente: 35_000_000, limitePropuesto: 50_000_000 },
-  sectorPrimario: { vigente: 900_000, propuesta: 1_000_000 },
+  fisicas: { limite2026: 3_500_000, limite2027: 5_000_000 },
+  morales: { limite2026: 35_000_000, limite2027: 50_000_000 },
+  sectorPrimario: { en2026: 900_000, en2027: 1_000_000 },
   /** Art. 113-J: la persona moral que paga retiene este porcentaje. */
   retencionMorales: 0.0125,
   /** Exposición de motivos de la iniciativa (Anexo E). */
@@ -97,7 +85,7 @@ export const RESICO = {
   /** Exposición de motivos: de 206 mil empresas que sí pagan ISR, el 70 %… */
   empresasQuePaganIsr: 206_000,
   proporcionQuePagaMenos: 0.7,
-  /** Tabla anual del art. 113-F vigente. */
+  /** Tabla anual del art. 113-F hasta 2026; en 2027 el último tramo llega a 5 millones. */
   tablaAnual: [
     { hasta: 300_000, tasa: 0.01 },
     { hasta: 600_000, tasa: 0.011 },
@@ -105,21 +93,21 @@ export const RESICO = {
     { hasta: 2_500_000, tasa: 0.02 },
     { hasta: 3_500_000, tasa: 0.025 },
   ],
-  /** Art. 209, apartado A — muestra del «DICE / DEBE DECIR» de la iniciativa. */
+  /** Art. 209, apartado A: porcientos máximos de deducción de inversiones. */
   deduccionInversiones: [
-    { concepto: 'Cargos diferidos', vigente: 0.05, propuesta: 0.1 },
-    { concepto: 'Erogaciones en periodos preoperativos', vigente: 0.1, propuesta: 0.2 },
-    { concepto: 'Regalías y asistencia técnica', vigente: 0.15, propuesta: 0.3 },
+    { concepto: 'Cargos diferidos', en2026: 0.05, en2027: 0.1 },
+    { concepto: 'Erogaciones en periodos preoperativos', en2026: 0.1, en2027: 0.2 },
+    { concepto: 'Regalías y asistencia técnica', en2026: 0.15, en2027: 0.3 },
   ],
 } as const;
 
 /**
  * Tasa del RESICO para personas físicas según el ingreso anual.
  *
- * `null` significa fuera del régimen: con el límite vigente, cualquier
- * ingreso por encima de 3.5 millones; con el propuesto, por encima de 5. Entre
- * los dos, la propuesta aplica la tasa del último tramo, porque lo único que
- * hace es estirarlo. La tasa del tramo se aplica a TODO el ingreso.
+ * `null` significa fuera del régimen: en 2026, cualquier ingreso por encima de
+ * 3.5 millones; en 2027, por encima de 5. Entre los dos, 2027 aplica la tasa
+ * del último tramo, porque lo único que hace es estirarlo. La tasa del tramo
+ * se aplica a TODO el ingreso.
  */
 export function tasaResico(ingreso: number, limite: number): number | null {
   if (ingreso > limite) return null;
@@ -180,7 +168,7 @@ export const CASOS_IVA: readonly { perfil: string; ventas: number; compras: numb
   { perfil: 'Reventa con margen corto', ventas: 100_000, compras: 70_000 },
 ];
 
-/* ── Ley de Economía Digital (Anexo G) y repatriación (LIF, transitorio 23) ─ */
+/* ── Ley de Economía Digital y repatriación (LIF 2027, transitorio 23) ────── */
 
 /** Encuesta Nacional de Inclusión Financiera 2024, citada en la exposición de motivos. */
 export const ENIF = {
@@ -244,14 +232,19 @@ const F = {
     detalle: 'Lista de las iniciativas presentadas, anexos A a N. Ninguna reforma la LFPIORPI.',
   },
   lisr2027: {
-    nombre: 'Iniciativa que reforma la Ley del Impuesto sobre la Renta (Anexo E)',
-    url: `${GACETA}-E.pdf`,
+    nombre: 'Decreto que reforma la Ley del Impuesto sobre la Renta (DOF 13-11-2026)',
+    url: 'https://www.diputados.gob.mx/LeyesBiblio/ref/lisr/LISR_ref09_13nov26.doc',
     detalle:
       'Límites de 5 y 50 millones, reingreso, régimen opcional para morales, art. 209 y vigencia del 1 de enero de 2027.',
   },
+  lisrIniciativa: {
+    nombre: 'Iniciativa que reforma la Ley del Impuesto sobre la Renta (Anexo E)',
+    url: `${GACETA}-E.pdf`,
+    detalle: 'Exposición de motivos: las cifras con las que Hacienda justificó el cambio.',
+  },
   lif2027: {
-    nombre: 'Iniciativa de Ley de Ingresos de la Federación 2027 (Anexo A)',
-    url: `${GACETA}-A.pdf`,
+    nombre: 'Ley de Ingresos de la Federación para 2027 (DOF 13-11-2026)',
+    url: 'https://www.diputados.gob.mx/LeyesBiblio/doc/LIF_2027.doc',
     detalle: 'Art. 25, fracción XVIII (IVA del 7 %) y transitorio vigésimo tercero (repatriación).',
   },
   cgpe2027: {
@@ -260,12 +253,22 @@ const F = {
     detalle: 'Resumen oficial de las medidas para micro y pequeñas empresas.',
   },
   economiaDigital: {
-    nombre: 'Iniciativa que expide la Ley de Economía Digital para Pagos Digitales y Electrónicos (Anexo G)',
+    nombre: 'Ley de Economía Digital para Pagos Digitales y Electrónicos (DOF 04-11-2026)',
+    url: 'https://www.diputados.gob.mx/LeyesBiblio/doc/LEDPDE.doc',
+    detalle: 'Arts. 1 a 22 y transitorios.',
+  },
+  acuerdo177: {
+    nombre: 'Acuerdo 177/2026 de la SHCP: sectores estratégicos (DOF 27-11-2026)',
+    url: 'https://dof.gob.mx/abrirPDF.php?archivo=27112026-MAT.pdf&anio=2026&repo=repositorio/',
+    detalle: 'Edición matutina (PDF de 60 MB): artículos primero a cuarto y transitorios.',
+  },
+  economiaDigitalIniciativa: {
+    nombre: 'Iniciativa de la Ley de Economía Digital (Anexo G)',
     url: `${GACETA}-G.pdf`,
-    detalle: 'Arts. 1 a 22 y transitorios. El PDF es escaneado: se leyó con reconocimiento de texto.',
+    detalle: 'Exposición de motivos: las cifras de uso del efectivo.',
   },
   lisr: {
-    nombre: 'Ley del Impuesto sobre la Renta, texto vigente (Cámara de Diputados)',
+    nombre: 'Ley del Impuesto sobre la Renta, texto consolidado (Cámara de Diputados)',
     url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf',
     detalle: 'Arts. 113-E a 113-J (personas físicas) y 206 a 215 (personas morales).',
   },
@@ -279,11 +282,6 @@ const F = {
     url: 'https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LIVA_250914.pdf',
     detalle: 'Art. 3, fracción I: retención de dos terceras partes del IVA.',
   },
-  lfprh: {
-    nombre: 'Ley Federal de Presupuesto y Responsabilidad Hacendaria',
-    url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPRH.pdf',
-    detalle: 'Art. 42, fr. IV: la Ley de Ingresos se aprueba a más tardar el 20 y el 31 de octubre.',
-  },
   lfpiorpi: {
     nombre: 'Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita',
     url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPIORPI.pdf',
@@ -295,31 +293,34 @@ const F = {
 
 const PUBLICADO = '2026-09-11';
 
-const INICIATIVA = { texto: 'Iniciativa votada: aún no es ley', tono: 'ambar' } as const;
-const GACETA_8 = { texto: 'Gaceta Parlamentaria, 8 sep 2026', tono: 'marino' } as const;
+const EN_DOF_13 = { texto: 'Publicada en el DOF: 13 nov 2026', tono: 'verde' } as const;
 
 export const ANALISIS: readonly Analisis[] = [
   {
     slug: 'resico-2027-paquete-economico',
-    titulo: 'RESICO 2027: qué propone el Paquete Económico, con la ley en la mano',
-    tituloSEO: 'RESICO 2027: los cambios que propone Hacienda',
+    titulo: 'RESICO 2027: qué cambia con la reforma publicada, con la ley en la mano',
+    tituloSEO: 'RESICO 2027: qué cambió en la ley publicada',
     descripcionSEO:
-      'Límite de 5 millones para personas físicas y 50 para morales, reingreso y régimen opcional. Qué dice la iniciativa, qué sigue igual y cuándo aplicaría.',
+      'Desde 2027: límite de 5 millones para personas físicas y 50 para morales, reingreso y régimen opcional. Qué dice la ley y qué sigue igual.',
     publicadoEn: PUBLICADO,
-    etiquetas: [INICIATIVA, GACETA_8, { texto: 'Vigor propuesto: 1 ene 2027', tono: 'neutro' }],
+    etiquetas: [
+      EN_DOF_13,
+      { texto: 'En vigor: 1 ene 2027', tono: 'ambar' },
+      { texto: 'LISR, arts. 113-E, 206 y 209', tono: 'marino' },
+    ],
     respuestaDirecta:
-      'Todavía no es ley: Diputados la aprobó el 14 de octubre y el Senado la devolvió con un cambio ajeno al RESICO, así que falta una última votación y su publicación en el DOF. La iniciativa presentada el 8 de septiembre de 2026 sube el límite del RESICO de 3.5 a 5 millones de pesos para personas físicas y de 35 a 50 millones para personas morales, vuelve opcional el régimen para las morales, permite regresar a quien lo perdió por incumplir y deja las tasas igual, de 1 % a 2.5 %. Si se publica, aplicaría desde el 1 de enero de 2027. No cambia nada de la Ley Antilavado.',
+      'Sí, ya es ley: la reforma a la LISR se publicó en el DOF el 13 de noviembre de 2026 y rige desde el 1 de enero de 2027. Sube el límite del RESICO de 3.5 a 5 millones de pesos para personas físicas y de 35 a 50 millones para personas morales, vuelve opcional el régimen para las morales, permite regresar a quien lo perdió por incumplir y deja las tasas igual, de 1 % a 2.5 %. Hasta el 31 de diciembre de 2026 siguen las reglas anteriores. No cambia nada de la Ley Antilavado.',
     entradilla:
-      'Qué es el Régimen Simplificado de Confianza hoy, qué cambiaría con la reforma presentada al Congreso y qué no se mueve, citado artículo por artículo.',
+      'Qué es el Régimen Simplificado de Confianza en 2026, qué cambia en 2027 y qué no se mueve, citado artículo por artículo.',
     indice: [
-      { id: 'estado', titulo: 'Primero: en qué va' },
-      { id: 'hoy', titulo: 'Cómo funciona el RESICO hoy' },
-      { id: 'cambios', titulo: 'Qué cambiaría' },
+      { id: 'estado', titulo: 'Primero: desde cuándo' },
+      { id: 'hoy', titulo: 'Cómo funciona el RESICO en 2026' },
+      { id: 'cambios', titulo: 'Qué cambia en 2027' },
       { id: 'igual', titulo: 'Lo que sigue igual' },
       { id: 'por-que', titulo: 'Por qué lo propone Hacienda' },
       { id: 'antilavado', titulo: 'Y la Ley Antilavado' },
     ],
-    fuentes: [F.lisr2027, F.lisr, F.cgpe2027, F.lfprh, F.lfpiorpi, F.indiceGaceta],
+    fuentes: [F.lisr2027, F.lisr, F.lisrIniciativa, F.cgpe2027, F.lfpiorpi, F.indiceGaceta],
     relacionados: [
       {
         titulo: 'Del mismo paquete',
@@ -343,14 +344,18 @@ export const ANALISIS: readonly Analisis[] = [
   },
   {
     slug: 'iva-7-por-ciento-resico',
-    titulo: 'IVA del 7 % para RESICO: cómo funcionaría y cuándo te conviene, con la cuenta hecha',
+    titulo: 'IVA del 7 % para RESICO en 2027: cómo funciona y cuándo te conviene, con la cuenta hecha',
     tituloSEO: 'IVA del 7 % para RESICO: cuándo conviene y cuándo no',
     descripcionSEO:
-      'Propuesta de la Ley de Ingresos 2027: pagar IVA al 7 % sin acreditar. Conviene si tus compras con IVA son menos del 56.25 % de tus ventas.',
+      'Ley de Ingresos 2027: pagar IVA al 7 % sin acreditar. Conviene si tus compras con IVA son menos del 56.25 % de tus ventas.',
     publicadoEn: PUBLICADO,
-    etiquetas: [INICIATIVA, { texto: 'LIF 2027, art. 25, fr. XVIII', tono: 'marino' }, { texto: 'Opcional y anual', tono: 'neutro' }],
+    etiquetas: [
+      EN_DOF_13,
+      { texto: 'LIF 2027, art. 25, fr. XVIII', tono: 'marino' },
+      { texto: 'Opcional, en vigor el 1 ene 2027', tono: 'ambar' },
+    ],
     respuestaDirecta:
-      'Es una opción de la Ley de Ingresos 2027, no de la Ley del IVA (el Congreso la votó sin cambios el 27 de octubre; falta su publicación en el DOF): quien tribute en RESICO podría pagar cada mes el 7 % de lo que efectivamente cobró, en lugar de restar el IVA de sus compras. A tus clientes les sigues cobrando el IVA normal. Te conviene si tus compras con IVA pesan menos del 56.25 % de tus ventas; si pesan más, pagarías de más. Una vez elegida, no se cambia en el año. Todavía no es ley: falta el DOF.',
+      'Ya es ley: está en la Ley de Ingresos 2027 (art. 25, fracción XVIII), publicada en el DOF el 13 de noviembre de 2026, y se aplica desde el 1 de enero de 2027. No es una reforma a la Ley del IVA: quien tribute en RESICO puede pagar cada mes el 7 % de lo que efectivamente cobró, en lugar de restar el IVA de sus compras. A tus clientes les sigues cobrando el IVA normal. Te conviene si tus compras con IVA pesan menos del 56.25 % de tus ventas; si pesan más, pagarías de más. Una vez elegida, no se cambia en el año.',
     entradilla:
       'La mecánica exacta de la fracción XVIII, la cuenta para saber si te conviene y tres situaciones en las que la respuesta no es la que parece.',
     indice: [
@@ -360,12 +365,12 @@ export const ANALISIS: readonly Analisis[] = [
       { id: 'todo-el-ano', titulo: 'Se decide para todo el año' },
       { id: 'antilavado', titulo: '¿Y la Ley Antilavado?' },
     ],
-    fuentes: [F.lif2027, F.cgpe2027, F.liva, F.rliva, F.lfprh, F.indiceGaceta],
+    fuentes: [F.lif2027, F.cgpe2027, F.liva, F.rliva, F.indiceGaceta],
     relacionados: [
       {
         titulo: 'Del mismo paquete',
         enlaces: [
-          { etiqueta: 'RESICO 2027: qué propone', href: '/analisis/resico-2027-paquete-economico' },
+          { etiqueta: 'RESICO 2027: qué cambia', href: '/analisis/resico-2027-paquete-economico' },
           { etiqueta: 'Ley de Economía Digital y efectivo', href: '/analisis/ley-economia-digital-efectivo' },
         ],
       },
@@ -384,25 +389,29 @@ export const ANALISIS: readonly Analisis[] = [
   },
   {
     slug: 'ley-economia-digital-efectivo',
-    titulo: 'Ley de Economía Digital: qué propone de verdad sobre el efectivo, y qué no cambia de la Ley Antilavado',
-    tituloSEO: 'Ley de Economía Digital: lo que dice sobre el efectivo',
+    titulo: 'Ley de Economía Digital: el efectivo, las gasolineras y las casetas, y qué no cambia de la Ley Antilavado',
+    tituloSEO: 'Ley de Economía Digital: efectivo, gasolina y casetas',
     descripcionSEO:
-      'No prohíbe el efectivo: deja a Hacienda fijar sectores donde el pago digital sea la única vía. Y no toca los límites de la Ley Antilavado.',
+      'En vigor. Hacienda señaló gasolinas, diésel y peajes para que el pago digital pueda ser la única vía. No toca los límites de la Ley Antilavado.',
     publicadoEn: PUBLICADO,
-    etiquetas: [INICIATIVA, GACETA_8, { texto: 'No reforma la LFPIORPI', tono: 'verde' }],
+    etiquetas: [
+      { texto: 'En vigor desde el 5 nov 2026', tono: 'verde' },
+      { texto: 'Acuerdo 177/2026: gasolina y peajes', tono: 'ambar' },
+      { texto: 'No reforma la LFPIORPI', tono: 'marino' },
+    ],
     respuestaDirecta:
-      'No prohíbe el efectivo en general ni fija un monto. El Congreso ya la votó (Senado, 20 de octubre) y falta su publicación; lo que sigue describe la iniciativa, y el texto final se contrastará al publicarse. La iniciativa dice que los negocios «podrán» aceptar pagos digitales y faculta a Hacienda para determinar sectores estratégicos y actividades relevantes en los que el pago digital podrá ser la única forma de pago; no nombra ninguno. No menciona la Ley Antilavado: los límites de efectivo del artículo 32 y las obligaciones de identificar y avisar siguen exactamente igual.',
+      'La ley está en vigor desde el 5 de noviembre de 2026 y no prohíbe el efectivo en general ni fija un monto: los negocios «podrán» aceptar pagos digitales. El 27 de noviembre, Hacienda determinó dos actividades donde el pago digital podrá ser la única forma de pago: la venta al público de gasolinas y diésel y el cobro de peajes (Acuerdo 177/2026). Faltan las reglas y la transición de cada sector. La ley no menciona la Ley Antilavado: los límites de efectivo del artículo 32 y las obligaciones de identificar y avisar siguen igual.',
     entradilla:
-      'Lo que la iniciativa dice artículo por artículo, frente a lo que se ha publicado de ella, y cómo convive con las reglas de efectivo que ya existen.',
+      'Lo que la ley dice artículo por artículo, frente a los titulares, qué sectores señaló Hacienda y cómo convive con las reglas de efectivo que ya existen.',
     indice: [
       { id: 'titulares', titulo: 'Titulares contra texto' },
-      { id: 'articulo-13', titulo: 'El artículo que importa: el 13' },
-      { id: 'no-trae', titulo: 'Lo que la iniciativa no trae' },
+      { id: 'articulo-13', titulo: 'El artículo 13 y los dos sectores' },
+      { id: 'no-trae', titulo: 'Lo que la ley no trae' },
       { id: 'antilavado', titulo: 'Qué no cambia de la Ley Antilavado' },
       { id: 'repatriacion', titulo: 'Otra pieza del paquete: repatriar al 7.5 %' },
       { id: 'cifras', titulo: 'Las cifras detrás' },
     ],
-    fuentes: [F.economiaDigital, F.lif2027, F.lfpiorpi, F.lfprh, F.indiceGaceta],
+    fuentes: [F.economiaDigital, F.acuerdo177, F.lif2027, F.lfpiorpi, F.economiaDigitalIniciativa],
     relacionados: [
       {
         titulo: 'Efectivo',
@@ -414,7 +423,7 @@ export const ANALISIS: readonly Analisis[] = [
       {
         titulo: 'Del mismo paquete',
         enlaces: [
-          { etiqueta: 'RESICO 2027: qué propone', href: '/analisis/resico-2027-paquete-economico' },
+          { etiqueta: 'RESICO 2027: qué cambia', href: '/analisis/resico-2027-paquete-economico' },
           { etiqueta: 'El IVA del 7 % para RESICO', href: '/analisis/iva-7-por-ciento-resico' },
         ],
       },
@@ -433,8 +442,3 @@ export const ANALISIS_POR_SLUG: Readonly<Record<string, Analisis>> = Object.from
   ANALISIS.map((a) => [a.slug, a]),
 );
 
-/** Fecha del análisis más reciente: la de la portada de la sección. */
-export const ULTIMO_ANALISIS = ANALISIS.reduce(
-  (max, a) => (a.publicadoEn > max ? a.publicadoEn : max),
-  '',
-);

@@ -441,7 +441,7 @@ export default async function PaginaTramite({ params }: { params: Promise<{ tram
               },
               {
                 href: '/herramientas/plan-30-noviembre',
-                etiqueta: 'Plan al 30 de noviembre',
+                etiqueta: 'Plan del Acuerdo 115',
               },
               {
                 href: '/herramientas/cuestionario',

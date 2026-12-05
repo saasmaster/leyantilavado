@@ -55,7 +55,7 @@ describe('IVA opcional del 7 %', () => {
 describe('RESICO: datos del análisis', () => {
   it('el último tramo de la tabla anual coincide con el límite vigente', () => {
     const ultimo = RESICO.tablaAnual[RESICO.tablaAnual.length - 1]!;
-    expect(ultimo.hasta).toBe(RESICO.fisicas.limiteVigente);
+    expect(ultimo.hasta).toBe(RESICO.fisicas.limite2026);
   });
 
   it('los tramos y las tasas crecen', () => {
@@ -66,14 +66,14 @@ describe('RESICO: datos del análisis', () => {
   });
 
   it('la propuesta amplía los límites, no los reduce', () => {
-    expect(RESICO.fisicas.limitePropuesto).toBeGreaterThan(RESICO.fisicas.limiteVigente);
-    expect(RESICO.morales.limitePropuesto).toBeGreaterThan(RESICO.morales.limiteVigente);
+    expect(RESICO.fisicas.limite2027).toBeGreaterThan(RESICO.fisicas.limite2026);
+    expect(RESICO.morales.limite2027).toBeGreaterThan(RESICO.morales.limite2026);
   });
 });
 
 describe('RESICO: la escalera de la gráfica', () => {
-  const HOY = RESICO.fisicas.limiteVigente;
-  const PROPUESTA = RESICO.fisicas.limitePropuesto;
+  const HOY = RESICO.fisicas.limite2026;
+  const PROPUESTA = RESICO.fisicas.limite2027;
 
   it('el tope de cada tramo pertenece a ese tramo («hasta»)', () => {
     expect(tasaResico(300_000, HOY)).toBe(0.01);
@@ -112,9 +112,8 @@ describe('registro de análisis', () => {
     for (const f of a.fuentes) expect(f.url).toMatch(/^https:\/\//);
   });
 
-  it.each(ANALISIS)('$slug: se declara como propuesta, no como ley vigente', (a) => {
-    // Los tres analizan iniciativas. Si alguno perdiera la etiqueta, la página
-    // se leería como si el cambio ya estuviera aprobado.
-    expect(a.etiquetas.some((e) => /iniciativa/i.test(e.texto))).toBe(true);
+  it.each(ANALISIS)('$slug: dice que está publicada o desde cuándo rige', (a) => {
+    // Publicado no es lo mismo que exigible: la cabecera tiene que decirlo.
+    expect(a.etiquetas.some((e) => /vigor|DOF/i.test(e.texto))).toBe(true);
   });
 });

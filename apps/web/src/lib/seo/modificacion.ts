@@ -1,5 +1,5 @@
 import { datos } from '@leyantilavado/rules-engine';
-import { ANALISIS, ULTIMO_ANALISIS } from '@/content/analisis';
+import { ACTUALIZADO_ANALISIS, ANALISIS } from '@/content/analisis';
 import { ARTICULOS, LEY_PUBLICADA_EN } from '@/content/ley';
 import { ACTIVIDADES_CON_PAGINA } from '@/content/cambios-por-actividad';
 
@@ -7,6 +7,7 @@ import { ACTIVIDADES_CON_PAGINA } from '@/content/cambios-por-actividad';
 const CAMBIO_RESOLUCIONES_UIF = '2026-10-04';
 /** 3-nov-2026: estado de la votación del Paquete Económico y comunicado 80 de la UIF. */
 const CAMBIO_VOTACIONES = '2026-11-03';
+const CAMBIO_PUBLICACION_2027 = '2026-12-04';
 
 /* ────────────────────────────────────────────────────────────────────────────
  * Una sola respuesta a «cuándo cambió esta página».
@@ -84,11 +85,11 @@ const POR_RUTA: Record<string, string> = {
   ...Object.fromEntries(
     obligacionesPublicadas.map((o) => [`/obligaciones/${o.slug}`, modificadoEn(o)]),
   ),
-  // Los análisis no dependen del corpus: su fecha es la de publicación. Sin
-  // esta entrada caerían en SIN_CAMBIOS_DESDE y declararían un `dateModified`
-  // ANTERIOR a su propio `datePublished`, que es una fecha imposible.
-  '/analisis': ULTIMO_ANALISIS,
-  ...Object.fromEntries(ANALISIS.map((a) => [`/analisis/${a.slug}`, a.publicadoEn])),
+  // Los análisis no dependen del corpus: llevan su propia fecha de revisión.
+  // Sin esta entrada caerían en SIN_CAMBIOS_DESDE y declararían un
+  // `dateModified` ANTERIOR a su `datePublished`, que es una fecha imposible.
+  '/analisis': ACTUALIZADO_ANALISIS,
+  ...Object.fromEntries(ANALISIS.map((a) => [`/analisis/${a.slug}`, ACTUALIZADO_ANALISIS])),
   // Misma razón que los análisis: sin esta entrada, la capa /ley heredaría
   // SIN_CAMBIOS_DESDE y su `dateModified` quedaría antes de su publicación.
   '/ley': LEY_PUBLICADA_EN,
@@ -127,13 +128,23 @@ const POR_RUTA: Record<string, string> = {
   ),
   // Van después: pisan la fecha de 4-oct para las rutas que cambiaron de nuevo.
   ...Object.fromEntries(
+    ['/actualizaciones', '/fuentes-oficiales', '/metodologia-editorial'].map((ruta) => [
+      ruta,
+      CAMBIO_VOTACIONES,
+    ]),
+  ),
+  // 4-dic-2026: publicación del Paquete Económico y Acuerdo 115/2026 ya en vigor.
+  ...Object.fromEntries(
     [
-      '/analisis',
-      ...ANALISIS.map((a) => `/analisis/${a.slug}`),
+      '/',
       '/actualizaciones',
       '/fuentes-oficiales',
-      '/metodologia-editorial',
-    ].map((ruta) => [ruta, CAMBIO_VOTACIONES]),
+      '/acuerdo-115-2026',
+      '/preguntas-frecuentes',
+      '/exigibilidad',
+      '/calendario-cumplimiento',
+      '/herramientas/plan-30-noviembre',
+    ].map((ruta) => [ruta, CAMBIO_PUBLICACION_2027]),
   ),
 };
 

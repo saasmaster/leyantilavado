@@ -107,8 +107,21 @@
  * Ninguna cifra publicada cambia, y `ULTIMA_MODIFICACION` no sube.
  *
  * Antes: 2026-09-05.
+ *
+ * 2026-12-04, revisión de novedades desde el 3-nov (el corpus no cambia):
+ *
+ * - LFPIORPI.doc (49f53d224796a121), Reglamento (03c905fd70ba8308) y los
+ *   cuatro PDF del portal reproducen su sha-256.
+ * - La tabla de umbrales del SAT tiene el mismo texto que el 22-oct; las
+ *   demás páginas sumaron la entrada de menú «Facilitadores» y, en marco,
+ *   enlazan el Acuerdo 115 y la resolución de alta del 24-sep.
+ * - fac.xsd, facilitadores.zip e inm2.xsd siguen respondiendo 404.
+ * - Acuerdo 115/2026 en vigor desde el 30-nov; sin prórroga localizada.
+ * - DOF 4-nov (Economía Digital), 13-nov (LIF 2027 y LISR) y 27-nov (Acuerdo
+ *   177/2026, leído en el PDF de la edición matutina). Ninguno reforma la
+ *   LFPIORPI.
  */
-export const ULTIMA_REVISION = '2026-11-03';
+export const ULTIMA_REVISION = '2026-12-04';
 
 /**
  * Fecha en que cambió por última vez algún dato del corpus.

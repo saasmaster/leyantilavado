@@ -12,6 +12,75 @@ import type { EntradaActualizacion } from './tipos';
  */
 const ENTRADAS: readonly EntradaActualizacion[] = [
   {
+    id: 'acuerdo-115-en-vigor',
+    fecha: '2026-11-30',
+    tipo: 'reglas',
+    titulo: 'El Acuerdo 115/2026 ya está en vigor',
+    resumen:
+      'Desde el 30 de noviembre de 2026 rigen las Reglas de Carácter General modificadas por el Acuerdo 115/2026. No todo se exige el mismo día: los plazos escalonados siguen corriendo.',
+    impacto: [
+      'Metodología de riesgos, manual, clasificación de clientes, expedientes, beneficiario controlador y selección de personal: a más tardar el 1 de marzo de 2027.',
+      'Mecanismos automatizados y avisos de 24 horas con los formatos nuevos: 1 de junio de 2027.',
+      'Primer periodo anual de capacitación: todo 2027. Primer periodo de auditoría: 2028.',
+      'No encontramos prórroga ni resolución nueva de la UIF que mueva estas fechas (revisado el 4 de diciembre de 2026).',
+    ],
+    fuenteId: 'dof-acuerdo-115-2026',
+    paginasAfectadas: [
+      { etiqueta: 'Acuerdo 115/2026', href: '/acuerdo-115-2026' },
+      { etiqueta: 'Qué es exigible y desde cuándo', href: '/exigibilidad' },
+      { etiqueta: 'Calendario de cumplimiento', href: '/calendario-cumplimiento' },
+      { etiqueta: 'Plan del Acuerdo 115/2026', href: '/herramientas/plan-30-noviembre' },
+    ],
+  },
+  {
+    id: 'acuerdo-177-sectores-pago-digital',
+    fecha: '2026-11-27',
+    tipo: 'sitio',
+    titulo: 'Gasolineras y casetas: Hacienda señala dónde el pago digital podrá ser la única forma de pago',
+    resumen:
+      'El Acuerdo 177/2026 de la SHCP determina dos actividades bajo la Ley de Economía Digital: la venta al público de gasolinas y diésel y el cobro de peajes. El efectivo no desaparece todavía.',
+    impacto: [
+      'Las autoridades de cada sector tienen quince días hábiles desde el 27 de noviembre para publicar las reglas, con mecanismos y plazos de transición.',
+      'El acuerdo no modifica la Ley Antilavado: los límites de efectivo del artículo 32 y las obligaciones de identificar y avisar siguen igual.',
+    ],
+    fuenteId: 'dof-acuerdo-177-2026',
+    paginasAfectadas: [{ etiqueta: 'Ley de Economía Digital', href: '/analisis/ley-economia-digital-efectivo' }],
+  },
+  {
+    id: 'paquete-economico-2027-publicado',
+    fecha: '2026-11-13',
+    tipo: 'sitio',
+    titulo: 'Publicados la Ley de Ingresos 2027 y los cambios al RESICO: la Ley Antilavado no se toca',
+    resumen:
+      'El DOF publicó la Ley de Ingresos 2027 y la reforma a la Ley del Impuesto sobre la Renta. Rigen desde el 1 de enero de 2027.',
+    impacto: [
+      'RESICO: el límite sube a 5 millones de pesos para personas físicas y 50 para morales, que además pasan a un régimen opcional.',
+      'IVA opcional del 7 % sin acreditamiento para quien tribute en RESICO, con aviso al SAT.',
+      'Repatriación de capitales al 7.5 %: el texto exige a bancos y casas de bolsa aplicar de manera estricta sus medidas antilavado y deja fuera las jurisdicciones en listas del GAFI.',
+      'Ningún umbral ni obligación de la LFPIORPI cambia.',
+    ],
+    fuenteId: 'dof-lif-2027',
+    paginasAfectadas: [
+      { etiqueta: 'RESICO 2027', href: '/analisis/resico-2027-paquete-economico' },
+      { etiqueta: 'IVA del 7 % para RESICO', href: '/analisis/iva-7-por-ciento-resico' },
+      { etiqueta: 'Repatriación', href: '/analisis/ley-economia-digital-efectivo' },
+    ],
+  },
+  {
+    id: 'ley-economia-digital-publicada',
+    fecha: '2026-11-04',
+    tipo: 'sitio',
+    titulo: 'Publicada la Ley de Economía Digital para Pagos Digitales y Electrónicos',
+    resumen:
+      'En vigor desde el 5 de noviembre de 2026. No prohíbe el efectivo ni fija montos; faculta a Hacienda para señalar sectores donde el pago digital pueda ser la única forma de pago.',
+    impacto: [
+      'No reforma ni menciona la Ley Antilavado, y deja a salvo las leyes especiales (art. 3).',
+      'Corrección nuestra: nuestro análisis decía que Banco de México y la CNBV «emitirán» reglas de cobro con QR. El texto publicado dice que Banco de México «podrá» emitirlas.',
+    ],
+    fuenteId: 'dof-ley-economia-digital-2026',
+    paginasAfectadas: [{ etiqueta: 'Ley de Economía Digital', href: '/analisis/ley-economia-digital-efectivo' }],
+  },
+  {
     id: 'paquete-economico-2027-votado',
     fecha: '2026-10-27',
     tipo: 'sitio',

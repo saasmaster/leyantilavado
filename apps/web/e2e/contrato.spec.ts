@@ -250,12 +250,11 @@ test.describe('Análisis', () => {
     'iva-7-por-ciento-resico',
     'ley-economia-digital-efectivo',
   ]) {
-    test(`${slug}: avisa que es propuesta y su gráfica trae tabla gemela`, async ({ page }) => {
+    test(`${slug}: dice desde cuándo rige y su gráfica trae tabla gemela`, async ({ page }) => {
       await page.goto(`/analisis/${slug}`);
 
-      // Los tres analizan iniciativas. Sin este aviso arriba, la página se
-      // leería como si el cambio ya estuviera aprobado.
-      await expect(page.getByText('Todavía no es ley', { exact: true }).first()).toBeVisible();
+      // Publicado no es lo mismo que exigible: el aviso va arriba en los tres.
+      await expect(page.getByText('Ya publicado: qué rige y desde cuándo', { exact: true }).first()).toBeVisible();
 
       const grafica = page.locator('figure.grafica svg[role="img"]').first();
       await expect(grafica).toBeVisible();

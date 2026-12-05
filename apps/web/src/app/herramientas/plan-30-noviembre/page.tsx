@@ -5,7 +5,7 @@ import { Plan } from './Plan';
 import fotoPlan30Noviembre from '../../../../public/img/herramientas/plan-30-noviembre.webp';
 
 export const metadata: Metadata = construirMetadata({
-  titulo: 'Plan personalizado hacia el 30 de noviembre de 2026',
+  titulo: 'Plan personalizado del Acuerdo 115/2026',
   descripcion:
     'Elige tu actividad vulnerable y si ya estás en el padrón, y obtén la línea de tiempo del Acuerdo 115/2026 que te aplica: qué tener listo, para cuándo y con qué fundamento.',
   ruta: '/herramientas/plan-30-noviembre',
@@ -16,8 +16,8 @@ export default function Pagina() {
     <MarcoHerramienta
       slug="plan-30-noviembre"
       imagen={{ src: fotoPlan30Noviembre, alt: 'Un calendario de sobremesa en blanco sobre un escritorio de madera.' }}
-      titulo="Plan hacia el 30 de noviembre de 2026"
-      entradilla="El Acuerdo 115/2026 entra en vigor el 30 de noviembre y escalona lo demás hasta 2029. Dime tu actividad y si ya estás en el padrón, y te devuelvo los hitos que te tocan, en orden, con lo que hay que tener en cada uno y el artículo del que sale la fecha."
+      titulo="Plan del Acuerdo 115/2026, fecha por fecha"
+      entradilla="El Acuerdo 115/2026 está en vigor desde el 30 de noviembre de 2026 y escalona lo demás hasta 2029. Dime tu actividad y si ya estás en el padrón, y te devuelvo los hitos que te tocan, en orden, con lo que hay que tener en cada uno y el artículo del que sale la fecha."
       tambienVer={['plan-cumplimiento', 'preparacion-auditoria', 'mecanismos-automatizados']}
       lecturas={[
         { href: '/acuerdo-115-2026', etiqueta: 'Qué cambia el Acuerdo 115/2026' },
@@ -65,7 +65,7 @@ export default function Pagina() {
             <li>
               Si contestas que <strong>todavía no estás en el padrón</strong>, se antepone un bloque
               sin fecha con el alta y la designación del representante. Van sin fecha a propósito:
-              esas obligaciones no esperan al 30 de noviembre, corren desde que realizas la
+              esas obligaciones no dependen del Acuerdo, corren desde que realizas la
               actividad, y ponerles un día sería inventarlo.
             </li>
             <li>
@@ -101,7 +101,7 @@ export default function Pagina() {
               cuelgan del artículo 18 y del 20, y ya corren.
             </li>
             <li>
-              <strong>30 de noviembre de 2026:</strong> entra en vigor el Acuerdo. Ese día el manual
+              <strong>30 de noviembre de 2026:</strong> entró en vigor el Acuerdo. Desde ese día el manual
               de políticas y procedimientos y el enfoque basado en riesgos dejan de ser un proyecto.
             </li>
             <li>
@@ -127,8 +127,7 @@ export default function Pagina() {
           </ul>
           <p>
             Lectura práctica: lo que parece un plazo largo no lo es. El hito de marzo de 2027 exige
-            datos del año anterior, así que la recolección tiene que empezar antes de que el Acuerdo
-            entre en vigor, no después.
+            datos del año anterior, así que la recolección ya tiene que estar en marcha.
           </p>
         </>
       }

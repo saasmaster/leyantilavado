@@ -528,7 +528,7 @@ export const CATEGORIAS_FAQ: CategoriaFAQ[] = [
         pregunta: '¿Salió una nueva Ley Antilavado?',
         respuesta: [
           'No. El marco vigente son tres instrumentos con fechas distintas, y presentarlo como "ley nueva" es lo que está generando confusión.',
-          'La reforma a la LFPIORPI se publicó el 16 de julio de 2025 y entró en vigor al día siguiente. La reforma al Reglamento se publicó el 27 de marzo de 2026. El Acuerdo 115/2026, que modifica las Reglas de Carácter General, se publicó el 7 de agosto de 2026 y entra en vigor el 30 de noviembre de 2026.',
+          'La reforma a la LFPIORPI se publicó el 16 de julio de 2025 y entró en vigor al día siguiente. La reforma al Reglamento se publicó el 27 de marzo de 2026. El Acuerdo 115/2026, que modifica las Reglas de Carácter General, se publicó el 7 de agosto de 2026 y está en vigor desde el 30 de noviembre de 2026.',
         ],
         fundamento: 'DOF 16-07-2025, DOF 27-03-2026 y DOF 07-08-2026',
         verMas: { href: '/reforma-ley-antilavado-2026', etiqueta: 'Ver qué cambió, punto por punto' },
@@ -623,7 +623,7 @@ export const CATEGORIAS_FAQ: CategoriaFAQ[] = [
         id: 'para-cuando-cada-cosa',
         pregunta: '¿Para cuándo tengo que tener lista cada obligación?',
         respuesta: [
-          'El Acuerdo 115/2026 escalona las fechas. El 30 de noviembre de 2026 entran en vigor las reglas. El 1 de marzo de 2027 deben estar listos la metodología de riesgos, el manual, la clasificación de clientes, los expedientes, el beneficiario controlador y los procedimientos de selección de personal.',
+          'El Acuerdo 115/2026 escalona las fechas. Las reglas están en vigor desde el 30 de noviembre de 2026. El 1 de marzo de 2027 deben estar listos la metodología de riesgos, el manual, la clasificación de clientes, los expedientes, el beneficiario controlador y los procedimientos de selección de personal.',
           'El 1 de junio de 2027 deben estar operando los mecanismos automatizados. El ejercicio 2027 completo es el primer periodo anual de capacitación y el 2028 el primero de auditoría, con dictamen a más tardar el último día hábil de marzo de 2029.',
         ],
         fundamento: 'Artículos Transitorios del Acuerdo 115/2026',

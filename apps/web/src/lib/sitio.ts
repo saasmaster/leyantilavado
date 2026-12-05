@@ -72,7 +72,7 @@ export const NAVEGACION: { titulo: string; enlaces: EnlaceNav[] }[] = [
       { href: '/herramientas/limites-efectivo', etiqueta: 'Límites de efectivo', descripcion: 'Verifica antes de cerrar la operación' },
       { href: '/herramientas/calculadora-multas', etiqueta: 'Estimador de multas', descripcion: 'Rangos y escenarios de autocorrección' },
       { href: '/herramientas/fecha-limite-aviso', etiqueta: 'Fecha límite de aviso', descripcion: 'El día 17 y sus trampas' },
-      { href: '/herramientas/plan-30-noviembre', etiqueta: 'Plan al 30 de noviembre', descripcion: 'Qué tener listo antes de que entre en vigor' },
+      { href: '/herramientas/plan-30-noviembre', etiqueta: 'Plan del Acuerdo 115', descripcion: 'Qué tener listo y para cuándo' },
       { href: '/herramientas/beneficiario-controlador', etiqueta: 'Beneficiario controlador', descripcion: 'Traza la estructura corporativa' },
       // Ni la app ni la extensión son calculadoras del sitio, pero resuelven lo
       // mismo fuera de él. Van al final del grupo, junto a «Ver todas».

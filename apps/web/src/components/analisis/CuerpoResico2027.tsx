@@ -3,8 +3,7 @@ import { formatearFechaLarga } from '@leyantilavado/rules-engine';
 import { Nota, TablaEnvoltura } from '@leyantilavado/ui';
 import { Seccion } from '@/components/contenido';
 import {
-  CALENDARIO_LEGISLATIVO,
-  VOTACIONES,
+  PUBLICACION,
   RESICO,
   millones,
   pesos,
@@ -24,38 +23,27 @@ export function CuerpoResico2027() {
 
   return (
     <>
-      <Seccion id="estado" titulo="Primero: en qué va">
+      <Seccion id="estado" titulo="Primero: desde cuándo">
         <div className="prosa">
           <p>
-            El {formatearFechaLarga(CALENDARIO_LEGISLATIVO.presentacion)} el Ejecutivo entregó a la
-            Cámara de Diputados el Paquete Económico 2027. Los cambios al RESICO vienen en la{' '}
-            <strong>iniciativa que reforma la Ley del Impuesto sobre la Renta</strong> (Anexo E de la
-            Gaceta Parlamentaria de ese día). El IVA del 7 % que también se ha anunciado viene en otro
-            documento, la iniciativa de Ley de Ingresos, y tiene{' '}
-            <Link href="/analisis/iva-7-por-ciento-resico">su propio análisis</Link>.
-          </p>
-          <p>
-            Desde entonces hubo votos. Diputados aprobó la reforma a la LISR el{' '}
-            {formatearFechaLarga(VOTACIONES.lisr.diputados)}; el Senado la aprobó el{' '}
-            {formatearFechaLarga(VOTACIONES.lisr.senado)} con un cambio que, según la prensa, exime a
-            la industria automotriz y a las gasolineras de los límites a las deducciones y no toca el
-            RESICO, y por eso volvió a Diputados, que aún no la vota de nuevo. Fechas y votos son los
-            de la prensa: el decreto no estaba en el DOF al 31 de octubre y el texto final se
-            contrastará cuando se publique. Se propone que entre en vigor el{' '}
-            {formatearFechaLarga(CALENDARIO_LEGISLATIVO.vigorPropuesto)}.
+            Los cambios al RESICO están en el <strong>decreto que reforma la Ley del Impuesto sobre la
+            Renta</strong>, publicado en el Diario Oficial de la Federación el{' '}
+            {formatearFechaLarga(PUBLICACION.paquete)}. Entra en vigor el{' '}
+            {formatearFechaLarga(PUBLICACION.paqueteVigor)}. El IVA del 7 % está en otra ley, la de
+            Ingresos, y tiene <Link href="/analisis/iva-7-por-ciento-resico">su propio análisis</Link>.
           </p>
         </div>
-        <Nota tono="atencion" titulo="Mientras no se publique en el DOF, rige la ley actual" className="mt-5">
+        <Nota tono="atencion" titulo="Hasta el 31 de diciembre de 2026 rigen las reglas anteriores" className="mt-5">
           <p>
-            Si hoy rebasas los {millones(pf.limiteVigente)} o perdiste el régimen, las reglas vigentes
-            te siguen aplicando. Nada de lo que sigue cambia tus pagos de 2026.
+            Si en 2026 rebasas los {millones(pf.limite2026)}, las reglas de 2026 te siguen aplicando.
+            Nada de lo que sigue cambia tus pagos de este año.
           </p>
         </Nota>
       </Seccion>
 
       <Seccion
         id="hoy"
-        titulo="Cómo funciona el RESICO hoy"
+        titulo="Cómo funciona el RESICO en 2026"
         descripcion="Para personas físicas, artículos 113-E a 113-J de la LISR; para morales, 206 a 215."
       >
         <div className="prosa">
@@ -64,7 +52,7 @@ export function CuerpoResico2027() {
             <li>
               <strong>Quién puede optar:</strong> quien realice únicamente actividades empresariales,
               profesionales u otorgue el uso o goce temporal de bienes —es decir, rente—, con ingresos
-              del año anterior de hasta {millones(pf.limiteVigente)} de pesos.
+              del año anterior de hasta {millones(pf.limite2026)} de pesos.
             </li>
             <li>
               <strong>Cómo paga:</strong> una tasa sobre sus ingresos efectivamente cobrados, sin IVA y{' '}
@@ -78,7 +66,7 @@ export function CuerpoResico2027() {
           </ul>
         </div>
 
-        <TablaEnvoltura etiqueta="Tabla anual del RESICO para personas físicas, art. 113-F vigente" className="mt-5">
+        <TablaEnvoltura etiqueta="Tabla anual 2026 del RESICO para personas físicas, art. 113-F" className="mt-5">
           <table className={`${TABLA} min-w-[26rem]`}>
             <caption className="sr-only">Tasas del RESICO para personas físicas según ingresos anuales</caption>
             <thead>
@@ -113,18 +101,18 @@ export function CuerpoResico2027() {
           <p>
             <strong>Cómo se pierde:</strong> al rebasar el límite en cualquier momento del año, al
             incumplir alguna obligación del artículo 113-G o al omitir tres o más pagos mensuales en un
-            año (art. 113-I). Y hoy hay dos salidas distintas:{' '}
+            año (art. 113-I). Y en 2026 hay dos salidas distintas:{' '}
             <strong>quien lo perdió por rebasar el límite</strong> puede volver cuando sus ingresos del
             año anterior vuelvan a quedar por debajo y esté al corriente;{' '}
-            <strong>quien lo perdió por incumplir</strong>, según el texto vigente, «en ningún caso»
+            <strong>quien lo perdió por incumplir</strong>, según el texto de 2026, «en ningún caso»
             puede volver.
           </p>
 
           <h3>Personas morales</h3>
           <p>
-            Para ellas el régimen hoy es <strong>obligatorio</strong>: el artículo 206 dice que
+            Para ellas, en 2026 el régimen es <strong>obligatorio</strong>: el artículo 206 dice que
             «deberán» tributar ahí las personas morales constituidas únicamente por personas físicas
-            con ingresos de hasta {millones(pm.limiteVigente)} en el año anterior. A diferencia de las
+            con ingresos de hasta {millones(pm.limite2026)} en el año anterior. A diferencia de las
             personas físicas, sí deducen: pagan sobre lo efectivamente cobrado menos lo efectivamente
             pagado.
           </p>
@@ -133,37 +121,37 @@ export function CuerpoResico2027() {
 
       <Seccion
         id="cambios"
-        titulo="Qué cambiaría"
-        descripcion="Lo que dice el cuadro «dice / debe decir» de la iniciativa."
+        titulo="Qué cambia en 2027"
+        descripcion="El decreto publicado frente al texto de 2026."
       >
-        <TablaEnvoltura etiqueta="Cambios propuestos al RESICO frente al texto vigente">
+        <TablaEnvoltura etiqueta="Cambios al RESICO para 2027 frente al texto de 2026">
           <table className={`${TABLA} min-w-[40rem]`}>
-            <caption className="sr-only">Comparación entre el RESICO vigente y la propuesta para 2027</caption>
+            <caption className="sr-only">Comparación entre el RESICO de 2026 y el de 2027</caption>
             <thead>
               <tr>
                 <th scope="col" className={TH}>Qué</th>
-                <th scope="col" className={TH}>Hoy</th>
-                <th scope="col" className={TH}>Propuesta 2027</th>
+                <th scope="col" className={TH}>2026</th>
+                <th scope="col" className={TH}>2027</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td className={TD}>Límite, personas físicas (art. 113-E)</td>
-                <td className={TD_CIFRA}>{millones(pf.limiteVigente)}</td>
-                <td className={TD_CIFRA}>{millones(pf.limitePropuesto)}</td>
+                <td className={TD_CIFRA}>{millones(pf.limite2026)}</td>
+                <td className={TD_CIFRA}>{millones(pf.limite2027)}</td>
               </tr>
               <tr>
                 <td className={TD}>Si lo perdiste por incumplir (personas físicas)</td>
                 <td className={TD}>No puedes volver nunca</td>
                 <td className={TD}>
                   Puedes volver el año siguiente si te pones al corriente y no pasas de{' '}
-                  {millones(pf.limitePropuesto)}
+                  {millones(pf.limite2027)}
                 </td>
               </tr>
               <tr>
                 <td className={TD}>Límite, personas morales (art. 206)</td>
-                <td className={TD_CIFRA}>{millones(pm.limiteVigente)}</td>
-                <td className={TD_CIFRA}>{millones(pm.limitePropuesto)}</td>
+                <td className={TD_CIFRA}>{millones(pm.limite2026)}</td>
+                <td className={TD_CIFRA}>{millones(pm.limite2027)}</td>
               </tr>
               <tr>
                 <td className={TD}>Personas morales: ¿obligatorio?</td>
@@ -174,21 +162,21 @@ export function CuerpoResico2027() {
                 <td className={TD}>Personas morales que salieron del régimen</td>
                 <td className={TD}>Pasan al régimen general</td>
                 <td className={TD}>
-                  Pueden volver si no pasan de {millones(pm.limitePropuesto)}, están al corriente y
+                  Pueden volver si no pasan de {millones(pm.limite2027)}, están al corriente y
                   cumplen los requisitos (nuevo párrafo cuarto del art. 206)
                 </td>
               </tr>
               {RESICO.deduccionInversiones.map((d) => (
                 <tr key={d.concepto}>
                   <td className={TD}>Deducción de inversiones, morales: {d.concepto.toLowerCase()} (art. 209)</td>
-                  <td className={TD_CIFRA}>{porcentaje(d.vigente)}</td>
-                  <td className={TD_CIFRA}>{porcentaje(d.propuesta)}</td>
+                  <td className={TD_CIFRA}>{porcentaje(d.en2026)}</td>
+                  <td className={TD_CIFRA}>{porcentaje(d.en2027)}</td>
                 </tr>
               ))}
               <tr>
                 <td className={TD}>Exención del sector primario, personas físicas</td>
-                <td className={TD_CIFRA}>{pesos(RESICO.sectorPrimario.vigente)}</td>
-                <td className={TD_CIFRA}>{pesos(RESICO.sectorPrimario.propuesta)}</td>
+                <td className={TD_CIFRA}>{pesos(RESICO.sectorPrimario.en2026)}</td>
+                <td className={TD_CIFRA}>{pesos(RESICO.sectorPrimario.en2027)}</td>
               </tr>
               <tr>
                 <td className={TD}>IVA</td>
@@ -196,7 +184,7 @@ export function CuerpoResico2027() {
                 <td className={TD}>
                   Opción de pagar el 7 % de lo cobrado, sin acreditar —{' '}
                   <Link href="/analisis/iva-7-por-ciento-resico" className="underline underline-offset-2">
-                    viene en la Ley de Ingresos
+                    está en la Ley de Ingresos
                   </Link>
                 </td>
               </tr>
@@ -206,7 +194,7 @@ export function CuerpoResico2027() {
 
         <div className="prosa mt-6">
           <p>
-            Tres precisiones de la propia iniciativa que casi ningún resumen incluye:
+            Tres precisiones que casi ningún resumen incluye:
           </p>
           <ul>
             <li>
@@ -214,14 +202,13 @@ export function CuerpoResico2027() {
               optar cuando los ingresos del año anterior ya quedaron dentro del límite.
             </li>
             <li>
-              <strong>La persona moral que decida salir</strong> pasaría al régimen general desde el año
-              siguiente, calculando su coeficiente de utilidad con la mecánica del artículo 214, para no
-              acumular dos veces el mismo ingreso.
+              <strong>La persona moral que decida salir</strong> pasa al régimen general desde el año
+              siguiente, sin volver a acumular lo que ya acumuló en el RESICO (art. 214).
             </li>
             <li>
-              <strong>Las inversiones hechas hasta el 31 de diciembre de 2026</strong> conservarían los
-              porcentajes de deducción vigentes cuando se hicieron. Los porcentajes nuevos serían para
-              lo que se invierta desde 2027.
+              <strong>Las inversiones hechas hasta el 31 de diciembre de 2026</strong> conservan los
+              porcentajes de deducción que les correspondían (disposiciones transitorias). Los nuevos son
+              para lo que se invierta desde 2027.
             </li>
           </ul>
         </div>
@@ -231,9 +218,9 @@ export function CuerpoResico2027() {
         <div className="prosa">
           <ul>
             <li>
-              <strong>Las tasas.</strong> De 1 % a 2.5 %. La propuesta sólo estira el último tramo, el
-              del 2.5 %, hasta los {millones(pf.limitePropuesto)}: quien factura entre{' '}
-              {millones(pf.limiteVigente)} y {millones(pf.limitePropuesto)} pagaría ese mismo 2.5 %.
+              <strong>Las tasas.</strong> De 1 % a 2.5 %. La reforma sólo estira el último tramo, el
+              del 2.5 %, hasta los {millones(pf.limite2027)}: quien factura entre{' '}
+              {millones(pf.limite2026)} y {millones(pf.limite2027)} paga ese mismo 2.5 %.
             </li>
             <li>
               <strong>La base de las personas físicas:</strong> ingresos efectivamente cobrados, sin
@@ -241,10 +228,10 @@ export function CuerpoResico2027() {
             </li>
             <li>
               <strong>La retención del {porcentaje(RESICO.retencionMorales)}</strong> cuando le cobras a
-              una persona moral: la iniciativa no toca el artículo 113-J.
+              una persona moral: la reforma no toca el artículo 113-J.
             </li>
             <li>
-              <strong>Quién no puede entrar.</strong> La iniciativa no toca la lista de exclusiones del
+              <strong>Quién no puede entrar.</strong> La reforma no toca la lista de exclusiones del
               artículo 113-E.
             </li>
           </ul>
@@ -255,7 +242,7 @@ export function CuerpoResico2027() {
       <Seccion id="por-que" titulo="Por qué lo propone Hacienda">
         <div className="prosa">
           <p>
-            Según la exposición de motivos, hoy tributan en el RESICO{' '}
+            Según la exposición de motivos de la iniciativa, tributan en el RESICO{' '}
             <strong>{millones(RESICO.contribuyentes)} de contribuyentes</strong>. Y la iniciativa usa el
             régimen como vara de medir: de las {(RESICO.empresasQuePaganIsr / 1000).toLocaleString('es-MX')}{' '}
             mil empresas que sí pagaron ISR, el {porcentaje(RESICO.proporcionQuePagaMenos)} pagó, en
@@ -263,7 +250,7 @@ export function CuerpoResico2027() {
             millones, cuya tasa es de 2.5 %.
           </p>
           <p>
-            El mismo paquete que amplía el RESICO endurece deducciones y pérdidas fiscales para el resto
+            El mismo decreto que amplía el RESICO endurece deducciones y pérdidas fiscales para el resto
             de las empresas. La lógica es explícita: premiar lo simple y cerrar lo que se usa para no
             pagar.
           </p>
@@ -274,7 +261,7 @@ export function CuerpoResico2027() {
         <div className="prosa">
           <p>
             El RESICO es un régimen del impuesto sobre la renta. <strong>No toca la Ley Antilavado</strong>,
-            y ninguna de las iniciativas del paquete la reforma. Son dos preguntas distintas que se
+            y ningún decreto del paquete la reforma. Son dos preguntas distintas que se
             contestan por separado:
           </p>
           <ul>

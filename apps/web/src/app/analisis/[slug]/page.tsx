@@ -16,9 +16,9 @@ import {
 import { CuerpoEconomiaDigital } from '@/components/analisis/CuerpoEconomiaDigital';
 import { CuerpoIvaSiete } from '@/components/analisis/CuerpoIvaSiete';
 import { CuerpoResico2027 } from '@/components/analisis/CuerpoResico2027';
-import { ANALISIS, ANALISIS_POR_SLUG } from '@/content/analisis';
+import { ACTUALIZADO_ANALISIS, ANALISIS, ANALISIS_POR_SLUG } from '@/content/analisis';
 import { EQUIPO_EDITORIAL } from '@/content/autores';
-import { EstadoPropuesta } from '@/components/analisis/EstadoPropuesta';
+import { EstadoPublicacion } from '@/components/analisis/EstadoPublicacion';
 import { construirMetadata, jsonLdMigaDePan } from '@/lib/sitio';
 
 const BASE = '/analisis';
@@ -64,7 +64,7 @@ export async function generateMetadata({
     ruta: `${BASE}/${slug}`,
     tipo: 'article',
     publicadoEn: a.publicadoEn,
-    actualizadoEn: a.publicadoEn,
+    actualizadoEn: ACTUALIZADO_ANALISIS,
   });
 }
 
@@ -91,7 +91,7 @@ export default async function PaginaAnalisis({ params }: { params: Promise<{ slu
             descripcion: a.descripcionSEO,
             ruta,
             publicadoEn: a.publicadoEn,
-            actualizadoEn: a.publicadoEn,
+            actualizadoEn: ACTUALIZADO_ANALISIS,
             seccion: 'Análisis',
           }),
         ]}
@@ -106,7 +106,7 @@ export default async function PaginaAnalisis({ params }: { params: Promise<{ slu
         entradilla={a.entradilla}
       />
 
-      <EstadoPropuesta />
+      <EstadoPublicacion />
 
       <IndiceContenidos entradas={[...a.indice, { id: 'fuentes', titulo: 'Fuentes' }]} />
 
@@ -138,7 +138,7 @@ export default async function PaginaAnalisis({ params }: { params: Promise<{ slu
       <EnlacesRelacionados grupos={a.relacionados} />
 
       <FirmaEditorial
-        firma={{ autor: EQUIPO_EDITORIAL, publicadoEn: a.publicadoEn, actualizadoEn: a.publicadoEn }}
+        firma={{ autor: EQUIPO_EDITORIAL, publicadoEn: a.publicadoEn, actualizadoEn: ACTUALIZADO_ANALISIS }}
       />
       <AvisoLegal />
     </div>

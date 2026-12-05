@@ -117,7 +117,7 @@ export const FUENTES_GUIA: readonly FuenteGuia[] = [
     nombre: 'Instructivo Excel — cómo generar el archivo XML de Avisos',
     emisor: 'SHCP / SAT — Portal de Prevención de Lavado de Dinero',
     url: 'https://www.pld.hacienda.gob.mx/work/models/PLD/documentos/inst_excel.pdf',
-    consultadaEl: '2026-11-03',
+    consultadaEl: '2026-12-04',
     nota:
       'Once pasos ilustrados con capturas de pantalla. Es el documento que el portal enlaza desde la sección «Sistema del Portal en Internet [SPPLD]».',
   },
@@ -126,7 +126,7 @@ export const FUENTES_GUIA: readonly FuenteGuia[] = [
     nombre: 'Instructivo Excel (variante inst_excel2.pdf)',
     emisor: 'SHCP / SAT — Portal de Prevención de Lavado de Dinero',
     url: 'https://www.pld.hacienda.gob.mx/work/models/PLD/documentos/inst_excel2.pdf',
-    consultadaEl: '2026-11-03',
+    consultadaEl: '2026-12-04',
     nota:
       'Mismo contenido que inst_excel.pdf salvo por una línea: esta variante NO incluye la advertencia del tamaño máximo de 2 MB del XML. Si trabajas con una copia descargada hace tiempo, revisa cuál de las dos tienes.',
   },
@@ -135,21 +135,21 @@ export const FUENTES_GUIA: readonly FuenteGuia[] = [
     nombre: '¿Cómo presentar un Aviso Modificatorio?',
     emisor: 'SHCP / SAT — Portal de Prevención de Lavado de Dinero',
     url: 'https://www.pld.hacienda.gob.mx/work/models/PLD/documentos/inst_modificatorio.pdf',
-    consultadaEl: '2026-11-03',
+    consultadaEl: '2026-12-04',
   },
   {
     id: 'inst-baja',
     nombre: '¿Cómo dar de Baja una Actividad Vulnerable?',
     emisor: 'SHCP / SAT — Portal de Prevención de Lavado de Dinero',
     url: 'https://www.pld.hacienda.gob.mx/work/models/PLD/documentos/inst_baja.pdf',
-    consultadaEl: '2026-11-03',
+    consultadaEl: '2026-12-04',
   },
   {
     id: 'sppld-sistema',
     nombre: 'Sistema del Portal en Internet [SPPLD]',
     emisor: 'SAT',
     url: 'https://sppld.sat.gob.mx/pld/interiores/sppld.html',
-    consultadaEl: '2026-10-04',
+    consultadaEl: '2026-12-04',
     nota:
       'Describe las dos vías de presentación —captura en línea y envío masivo— y los requisitos de navegador.',
   },

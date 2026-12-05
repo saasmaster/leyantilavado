@@ -94,6 +94,33 @@ export const FUENTES: readonly FuenteOficial[] = [
     fechaPublicacion: '2026-10-02',
   },
   {
+    id: 'dof-ley-economia-digital-2026',
+    nombre: 'Ley de Economía Digital para Pagos Digitales y Electrónicos',
+    emisor: 'Cámara de Diputados',
+    url: 'https://www.diputados.gob.mx/LeyesBiblio/doc/LEDPDE.doc',
+    descripcion:
+      'Publicada en el DOF el 4 de noviembre de 2026 y en vigor al día siguiente. No reforma la LFPIORPI.',
+    fechaPublicacion: '2026-11-04',
+  },
+  {
+    id: 'dof-lif-2027',
+    nombre: 'Ley de Ingresos de la Federación para el ejercicio fiscal de 2027',
+    emisor: 'Cámara de Diputados',
+    url: 'https://www.diputados.gob.mx/LeyesBiblio/doc/LIF_2027.doc',
+    descripcion:
+      'Publicada en el DOF el 13 de noviembre de 2026. IVA opcional del 7 % para RESICO y repatriación de capitales.',
+    fechaPublicacion: '2026-11-13',
+  },
+  {
+    id: 'dof-acuerdo-177-2026',
+    nombre: 'Acuerdo 177/2026 de la SHCP: sectores estratégicos de la Ley de Economía Digital',
+    emisor: 'DOF',
+    url: 'https://dof.gob.mx/abrirPDF.php?archivo=27112026-MAT.pdf&anio=2026&repo=repositorio/',
+    descripcion:
+      'Publicado el 27 de noviembre de 2026: gasolinas y diésel, y cobro de peajes. Edición matutina completa en PDF (60 MB).',
+    fechaPublicacion: '2026-11-27',
+  },
+  {
     id: 'inegi-uma',
     nombre: 'Unidad de Medida y Actualización (UMA) — INEGI',
     emisor: 'INEGI',

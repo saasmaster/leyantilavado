@@ -7,9 +7,9 @@ import { useAncho } from './useAncho';
 
 /**
  * La escalera de tasas del RESICO para personas físicas, y lo único que la
- * propuesta le cambia: el último escalón llega más lejos.
+ * reforma de 2027 le cambia: el último escalón llega más lejos.
  *
- * Énfasis otra vez: la tabla vigente es contexto (gris) y el tramo propuesto
+ * Énfasis otra vez: la tabla de 2026 es contexto (gris) y el tramo de 2027
  * es la historia (acento). Leer la gráfica debería bastar para entender la
  * frase clave del análisis: las tasas no suben ni bajan; se mueve el tope.
  *
@@ -23,19 +23,19 @@ const M = { arriba: 28, derecha: 20, abajo: 48, izquierda: 44 } as const;
 const X_MAX = 5_400_000;
 const Y_MAX = 0.03;
 const PASO = 50_000;
-const HOY = RESICO.fisicas.limiteVigente;
-const PROPUESTA = RESICO.fisicas.limitePropuesto;
+const HOY = RESICO.fisicas.limite2026;
+const NUEVO = RESICO.fisicas.limite2027;
 const TOPE = RESICO.tablaAnual[RESICO.tablaAnual.length - 1]!.tasa;
 const COLOR_HOY = 'var(--grafica-contexto)';
-const COLOR_PROPUESTA = 'var(--grafica-acento)';
+const COLOR_NUEVO = 'var(--grafica-acento)';
 const TEXTO = { fill: 'var(--color-tinta-suave)', fontSize: 12 } as const;
 
 const leer = (t: number | null) => (t === null ? 'fuera del RESICO' : tasaDeTabla(t));
 
 const FILAS: readonly (readonly string[])[] = [
   ...RESICO.tablaAnual.map((t) => [`Hasta ${pesos(t.hasta)}`, tasaDeTabla(t.tasa), tasaDeTabla(t.tasa)]),
-  [`De ${pesos(HOY)} a ${pesos(PROPUESTA)}`, 'Fuera del RESICO', tasaDeTabla(TOPE)],
-  [`Más de ${pesos(PROPUESTA)}`, 'Fuera del RESICO', 'Fuera del RESICO'],
+  [`De ${pesos(HOY)} a ${pesos(NUEVO)}`, 'Fuera del RESICO', tasaDeTabla(TOPE)],
+  [`Más de ${pesos(NUEVO)}`, 'Fuera del RESICO', 'Fuera del RESICO'],
 ];
 
 export function GraficaEscaleraResico() {
@@ -80,31 +80,31 @@ export function GraficaEscaleraResico() {
   }
 
   const tasaHoy = ingreso === null ? null : tasaResico(ingreso, HOY);
-  const tasaProp = ingreso === null ? null : tasaResico(ingreso, PROPUESTA);
+  const tasaNueva = ingreso === null ? null : tasaResico(ingreso, NUEVO);
   const lectura =
     ingreso === null
       ? ''
-      : `Con ingresos de ${pesos(ingreso)} al año: hoy, ${leer(tasaHoy)}; con la propuesta, ${leer(tasaProp)}.`;
+      : `Con ingresos de ${pesos(ingreso)} al año: en 2026, ${leer(tasaHoy)}; en 2027, ${leer(tasaNueva)}.`;
 
   const descripcion = `Tasas del RESICO para personas físicas: ${RESICO.tablaAnual
     .map((t) => `${tasaDeTabla(t.tasa)} hasta ${pesos(t.hasta)}`)
-    .join(', ')}. La propuesta alarga el tramo de ${tasaDeTabla(TOPE)} hasta ${pesos(PROPUESTA)} sin cambiar ninguna tasa.`;
+    .join(', ')}. La reforma de 2027 alarga el tramo de ${tasaDeTabla(TOPE)} hasta ${pesos(NUEVO)} sin cambiar ninguna tasa.`;
 
   return (
     <Figura
       titulo="Las tasas no cambian: se mueve el tope"
-      subtitulo={`La escalera vigente termina en ${pesos(HOY)}. La propuesta estira su último escalón, el de ${tasaDeTabla(TOPE)}, hasta ${pesos(PROPUESTA)}. La tasa de tu tramo se aplica a todo tu ingreso, no sólo al excedente.`}
-      fuente="LISR vigente, art. 113-F, y la iniciativa que reforma la LISR (Gaceta Parlamentaria, 8 de septiembre de 2026, Anexo E)."
+      subtitulo={`La escalera de 2026 termina en ${pesos(HOY)}. La de 2027 estira su último escalón, el de ${tasaDeTabla(TOPE)}, hasta ${pesos(NUEVO)}. La tasa de tu tramo se aplica a todo tu ingreso, no sólo al excedente.`}
+      fuente="LISR, art. 113-F, y decreto de reforma publicado en el DOF el 13 de noviembre de 2026."
       tabla={{
-        etiqueta: 'Tasa del RESICO para personas físicas según ingresos anuales, hoy y con la propuesta',
-        columnas: ['Ingresos cobrados en el año', 'Tasa hoy', 'Tasa con la propuesta'],
+        etiqueta: 'Tasa del RESICO para personas físicas según ingresos anuales, en 2026 y en 2027',
+        columnas: ['Ingresos cobrados en el año', 'Tasa 2026', 'Tasa 2027'],
         filas: FILAS,
       }}
     >
       <Leyenda
         items={[
-          { etiqueta: `Tabla vigente, hasta ${pesos(HOY)}`, color: COLOR_HOY, forma: 'linea' },
-          { etiqueta: `Propuesta 2027, hasta ${pesos(PROPUESTA)}`, color: COLOR_PROPUESTA, forma: 'linea' },
+          { etiqueta: `Tabla 2026, hasta ${pesos(HOY)}`, color: COLOR_HOY, forma: 'linea' },
+          { etiqueta: `Tabla 2027, hasta ${pesos(NUEVO)}`, color: COLOR_NUEVO, forma: 'linea' },
         ]}
       />
       <p className="mt-3 text-xs text-[var(--color-tinta-tenue)]">Tasa sobre todo lo cobrado</p>
@@ -148,37 +148,37 @@ export function GraficaEscaleraResico() {
 
           <path d={escalera} stroke={COLOR_HOY} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" fill="none" />
           <path
-            d={`M ${x(HOY)} ${y(TOPE)} L ${x(PROPUESTA)} ${y(TOPE)}`}
-            stroke={COLOR_PROPUESTA}
+            d={`M ${x(HOY)} ${y(TOPE)} L ${x(NUEVO)} ${y(TOPE)}`}
+            stroke={COLOR_NUEVO}
             strokeWidth={2}
             strokeLinecap="round"
             fill="none"
           />
 
           <circle cx={x(HOY)} cy={y(TOPE)} r={4.5} fill={COLOR_HOY} stroke="var(--grafica-superficie)" strokeWidth={2} />
-          <circle cx={x(PROPUESTA)} cy={y(TOPE)} r={4.5} fill={COLOR_PROPUESTA} stroke="var(--grafica-superficie)" strokeWidth={2} />
+          <circle cx={x(NUEVO)} cy={y(TOPE)} r={4.5} fill={COLOR_NUEVO} stroke="var(--grafica-superficie)" strokeWidth={2} />
           {/*
-           * «Hoy» va DEBAJO de la línea y «Propuesta» encima. Las dos encima
+           * «2026» va DEBAJO de la línea y «2027» encima. Las dos encima
            * chocaban en móvil: a 301 px los dos puntos quedan a 66 px, menos
            * que lo que ocupan juntas. Debajo del tope hay hueco a cualquier
            * ancho, porque el escalón del 2 % termina en 2.5 millones.
            */}
           <text x={x(HOY)} y={y(TOPE) + 20} textAnchor="middle" style={{ ...TEXTO, fill: 'var(--color-tinta)' }}>
-            Hoy
+            2026
           </text>
-          <text x={x(PROPUESTA)} y={y(TOPE) - 12} textAnchor="end" style={{ ...TEXTO, fill: 'var(--color-tinta)' }}>
-            Propuesta
+          <text x={x(NUEVO)} y={y(TOPE) - 12} textAnchor="end" style={{ ...TEXTO, fill: 'var(--color-tinta)' }}>
+            2027
           </text>
 
           {ingreso !== null && (
             <g>
               <line x1={x(ingreso)} x2={x(ingreso)} y1={y(Y_MAX)} y2={y(0)} stroke="var(--grafica-cruz)" strokeWidth={1} />
-              {tasaProp !== null && (
+              {tasaNueva !== null && (
                 <circle
                   cx={x(ingreso)}
-                  cy={y(tasaProp)}
+                  cy={y(tasaNueva)}
                   r={4.5}
-                  fill={tasaHoy === null ? COLOR_PROPUESTA : COLOR_HOY}
+                  fill={tasaHoy === null ? COLOR_NUEVO : COLOR_HOY}
                   stroke="var(--grafica-superficie)"
                   strokeWidth={2}
                 />
@@ -190,8 +190,8 @@ export function GraficaEscaleraResico() {
         {ingreso !== null && (
           <Globo izquierda={izquierdaDelGlobo(x(ingreso), ancho)} arriba={M.arriba}>
             <p className="text-[var(--color-tinta-tenue)]">{pesos(ingreso)} al año</p>
-            <FilaGlobo color={COLOR_HOY} valor={leer(tasaHoy)} etiqueta="hoy" />
-            <FilaGlobo color={COLOR_PROPUESTA} valor={leer(tasaProp)} etiqueta="con la propuesta" />
+            <FilaGlobo color={COLOR_HOY} valor={leer(tasaHoy)} etiqueta="en 2026" />
+            <FilaGlobo color={COLOR_NUEVO} valor={leer(tasaNueva)} etiqueta="en 2027" />
           </Globo>
         )}
         <p className="sr-only" aria-live="polite">

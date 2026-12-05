@@ -97,7 +97,7 @@ export function GraficaIvaEquilibrio() {
     <Figura
       titulo="Cuánto IVA pagarías con cada mecánica"
       subtitulo={`La mecánica normal baja a medida que tus compras con IVA pesan más; la opción se queda fija en ${TASA_OPCIONAL} %. Se cruzan cuando tus compras llegan al ${pct(EQ)} de tus ventas.`}
-      fuente="Cálculo propio sobre la iniciativa de Ley de Ingresos 2027, art. 25, fr. XVIII, a tasa general del 16 % y sin retenciones."
+      fuente="Cálculo propio sobre la Ley de Ingresos 2027, art. 25, fr. XVIII, a tasa general del 16 % y sin retenciones."
       tabla={{
         etiqueta: 'IVA a pagar como porcentaje de las ventas, según el peso de las compras',
         columnas: ['Compras (% de las ventas)', 'IVA normal', 'IVA con la opción', 'Qué conviene'],

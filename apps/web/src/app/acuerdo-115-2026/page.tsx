@@ -21,7 +21,7 @@ import {
 const RUTA = '/acuerdo-115-2026';
 const TITULO = 'Reglas de Carácter General LFPIORPI: Acuerdo 115/2026';
 const DESCRIPCION =
-  'Acuerdo de la SHCP que modifica las Reglas de Carácter General de la LFPIORPI. Publicado el 7 de agosto de 2026 y en vigor el 30 de noviembre.';
+  'Acuerdo de la SHCP que modifica las Reglas de Carácter General de la LFPIORPI. Publicado el 7 de agosto de 2026 y en vigor desde el 30 de noviembre.';
 
 export const metadata: Metadata = construirMetadata({
   titulo: TITULO,
@@ -74,7 +74,7 @@ export default function Acuerdo115() {
         titulo={TITULO}
         etiquetas={[
           { texto: 'DOF 7 de agosto de 2026', tono: 'marino' },
-          { texto: 'En vigor 30 de noviembre de 2026', tono: 'ambar' },
+          { texto: 'En vigor desde el 30 de noviembre de 2026', tono: 'verde' },
           { texto: 'No cambia umbrales', tono: 'neutro' },
         ]}
         respuestaDirecta="Es un acuerdo de la Secretaría de Hacienda que modifica las Reglas de Carácter General en materia de la LFPIORPI, publicadas originalmente en 2013. No es una ley ni un decreto, y no lo emite el SAT ni la UIF. No crea ni modifica ningún umbral del artículo 17: lo que hace es precisar cómo aplicarlos y añadir obligaciones de organización interna, con fechas escalonadas entre 2026 y 2029."
@@ -212,7 +212,7 @@ export default function Acuerdo115() {
       >
         {VIGENCIA && (
           <p className="prosa">
-            Las reglas entran en vigor el{' '}
+            Las reglas están en vigor desde el{' '}
             <strong>{formatearFechaLarga(VIGENCIA.fecha)}</strong>. A partir de ahí corren los
             plazos escalonados: lo documental el 1 de marzo de 2027, los mecanismos automatizados
             el 1 de junio de 2027, el ejercicio 2027 como primer periodo de capacitación y el 2028
@@ -230,7 +230,7 @@ export default function Acuerdo115() {
           </p>
           <p>
             Esa Resolución se publicó en el Diario Oficial de la Federación el{' '}
-            <strong>24 de septiembre de 2026</strong>. Para este efecto entra en vigor el 1 de
+            <strong>24 de septiembre de 2026</strong>. Para este efecto entró en vigor el 1 de
             diciembre de 2026, y su quinto transitorio lo dice expresamente: a partir del 1 de junio
             de 2027 estos avisos se presentan con los formatos nuevos. Hasta entonces este sitio no
             le ponía fecha, porque no la había.

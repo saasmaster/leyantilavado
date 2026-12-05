@@ -152,7 +152,7 @@ export const HERRAMIENTAS: Herramienta[] = [
   },
   {
     slug: 'plan-30-noviembre',
-    titulo: 'Plan hacia el 30 de noviembre',
+    titulo: 'Plan del Acuerdo 115/2026',
     resumen: 'Tu actividad y tu alta en el SPPLD.',
     grupo: 'plazos',
     icono: Route,

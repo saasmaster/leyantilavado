@@ -580,7 +580,7 @@ export default function PaginaExigibilidad() {
               },
               {
                 href: '/herramientas/plan-30-noviembre',
-                etiqueta: 'Plan hacia el 30 de noviembre',
+                etiqueta: 'Plan del Acuerdo 115/2026',
                 descripcion: 'Los mismos hitos filtrados por tu actividad y tu situación de alta',
               },
               {

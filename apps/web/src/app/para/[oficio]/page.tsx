@@ -478,7 +478,7 @@ export default async function PaginaOficio({
             href="/herramientas/plan-30-noviembre"
             className="text-[var(--color-petroleo-hondo)] underline underline-offset-2"
           >
-            plan hacia el 30 de noviembre
+            plan del Acuerdo 115/2026
           </Link>
           , y el detalle de cada hito en el{' '}
           <Link
@@ -594,7 +594,7 @@ export default async function PaginaOficio({
             titulo: 'Qué tienes que hacer',
             enlaces: [
               { href: '/obligaciones', etiqueta: 'Catálogo de obligaciones' },
-              { href: '/herramientas/plan-30-noviembre', etiqueta: 'Plan hacia el 30 de noviembre' },
+              { href: '/herramientas/plan-30-noviembre', etiqueta: 'Plan del Acuerdo 115/2026' },
               { href: '/multas', etiqueta: 'Qué pasa si no cumples' },
             ],
           },

@@ -2,14 +2,20 @@ import Link from 'next/link';
 import { formatearFechaLarga } from '@leyantilavado/rules-engine';
 import { Nota, TablaEnvoltura } from '@leyantilavado/ui';
 import { Seccion } from '@/components/contenido';
-import { ENIF, REPATRIACION, pesos, porcentaje } from '@/content/analisis';
+import {
+  ACTUALIZADO_ANALISIS,
+  ENIF,
+  PUBLICACION,
+  REPATRIACION,
+  pesos,
+  porcentaje,
+} from '@/content/analisis';
 import { TABLA, TD, TH } from './estilos';
 import { GraficaEnif } from './graficas/GraficaEnif';
 
 /**
- * Ley de Economía Digital. La iniciativa (Anexo G) es un PDF escaneado sin
- * capa de texto: se leyó con reconocimiento óptico y se contrastó artículo por
- * artículo antes de escribir. Las citas entre comillas son literales.
+ * Ley de Economía Digital (DOF 4-nov-2026) y Acuerdo 177/2026 (DOF 27-nov).
+ * Las citas entre comillas son literales del texto publicado.
  */
 
 const TITULARES: readonly { dice: string; texto: React.ReactNode }[] = [
@@ -18,7 +24,8 @@ const TITULARES: readonly { dice: string; texto: React.ReactNode }[] = [
     texto: (
       <>
         Art. 11: los proveedores de bienes o servicios <strong>«podrán»</strong> implementar los medios de
-        pago digitales. No hay una obligación general.
+        pago digitales. No hay una obligación general. Quien los implemente debe habilitar la
+        infraestructura e informar cuáles acepta (art. 12).
       </>
     ),
   },
@@ -26,9 +33,9 @@ const TITULARES: readonly { dice: string; texto: React.ReactNode }[] = [
     dice: '«Cobro obligatorio con código QR»',
     texto: (
       <>
-        Art. 19, fr. IV: Banco de México y la CNBV emitirán reglas para que las entidades que dan el
-        servicio de <strong>terminales punto de venta</strong> permitan cobrar con QR. Obliga a quien
-        procesa los pagos, no al comercio.
+        Art. 19, fr. IV: Banco de México <strong>«podrá»</strong> emitir, junto con la CNBV, reglas para
+        que las entidades que dan el servicio de <strong>terminales punto de venta</strong> permitan
+        cobrar con QR. Van dirigidas a quien procesa los pagos, no al comercio.
       </>
     ),
   },
@@ -37,7 +44,7 @@ const TITULARES: readonly { dice: string; texto: React.ReactNode }[] = [
     texto: (
       <>
         Cierto, pero acotado. Art. 13: sólo en los sectores estratégicos y actividades relevantes que
-        Hacienda determine, donde el pago digital <strong>«podrá ser la única forma de pago»</strong>.
+        Hacienda determine (hoy, dos), donde el pago digital <strong>«podrá ser la única forma de pago»</strong>.
       </>
     ),
   },
@@ -45,7 +52,7 @@ const TITULARES: readonly { dice: string; texto: React.ReactNode }[] = [
     dice: '«CURP digital obligatoria en los bancos»',
     texto: (
       <>
-        Arts. 5 y 6: se aceptará como mecanismo de confianza para contratar servicios financieros, y la
+        Arts. 5 y 6: se acepta como mecanismo de confianza para contratar servicios financieros, y la
         persona usa, <strong>«a su elección»</strong>, la CURP Digital o cualquier otra identificación
         oficial.
       </>
@@ -59,15 +66,15 @@ export function CuerpoEconomiaDigital() {
       <Seccion
         id="titulares"
         titulo="Titulares contra texto"
-        descripcion="Lo que se ha publicado de la iniciativa, frente a lo que dice su articulado."
+        descripcion="Lo que se ha leído de la ley, frente a lo que dice su articulado."
       >
-        <TablaEnvoltura etiqueta="Lo que se ha publicado frente a lo que dice la iniciativa">
+        <TablaEnvoltura etiqueta="Lo que se ha leído frente a lo que dice la ley">
           <table className={`${TABLA} min-w-[38rem]`}>
-            <caption className="sr-only">Afirmaciones de prensa y el artículo de la iniciativa que las respalda o no</caption>
+            <caption className="sr-only">Afirmaciones de prensa y el artículo de la ley que las respalda o no</caption>
             <thead>
               <tr>
                 <th scope="col" className={`${TH} w-[34%]`}>Lo que se lee</th>
-                <th scope="col" className={TH}>Lo que dice la iniciativa</th>
+                <th scope="col" className={TH}>Lo que dice la ley</th>
               </tr>
             </thead>
             <tbody>
@@ -82,38 +89,43 @@ export function CuerpoEconomiaDigital() {
         </TablaEnvoltura>
       </Seccion>
 
-      <Seccion id="articulo-13" titulo="El artículo que importa: el 13">
+      <Seccion id="articulo-13" titulo="El artículo 13 y los dos sectores">
         <div className="prosa">
           <p>
-            Todo lo que la iniciativa puede hacer con el efectivo pasa por aquí. La Secretaría de
-            Hacienda <strong>determinaría los sectores estratégicos y actividades relevantes</strong> en
-            los que la aceptación de pagos digitales podría ser la única forma de pago (art. 13), y las
-            autoridades de cada sector fijarían las condiciones y los plazos de una{' '}
-            <strong>transición gradual</strong> del efectivo a lo digital (art. 14).
+            Todo lo que la ley puede hacer con el efectivo pasa por aquí. Hacienda{' '}
+            <strong>determina los sectores estratégicos y actividades relevantes</strong> en los que la
+            aceptación de pagos digitales «podrá ser la única forma de pago» (art. 13), y las autoridades
+            de cada sector emiten las reglas y pueden fijar una{' '}
+            <strong>transición gradual</strong> del efectivo a lo digital (art. 14 y cuarto transitorio).
           </p>
-          <p>El calendario que proponen los transitorios es corto:</p>
+          <p>
+            El {formatearFechaLarga(PUBLICACION.acuerdo177)} se publicó el{' '}
+            <strong>Acuerdo 177/2026</strong>, en vigor ese mismo día, con dos determinaciones:
+          </p>
           <ul>
-            <li>La ley entraría en vigor <strong>al día siguiente de su publicación</strong> en el DOF.</li>
-            <li>Hacienda tendría <strong>15 días hábiles</strong> para determinar los sectores, y podría ampliarlos después.</li>
             <li>
-              Las autoridades de cada sector, <strong>otros 15 días hábiles</strong> para emitir sus reglas,
-              con mecanismos y plazos de transición.
+              <strong>Hidrocarburos:</strong> expendio al público de gasolinas y diésel.
+            </li>
+            <li>
+              <strong>Infraestructura, Comunicaciones y Transportes:</strong> cobro de peajes.
             </li>
           </ul>
           <p>
-            <strong>La iniciativa no nombra ningún sector.</strong> Esa lista sería una determinación de
-            Hacienda, no de la ley, y todavía no existe. Quien afirme hoy qué giros quedarán «sin
-            efectivo» está adivinando.
+            <strong>Esto no quita todavía el efectivo en gasolineras ni casetas.</strong> El propio
+            acuerdo remite las condiciones, los mecanismos y los plazos a disposiciones generales que las
+            autoridades de cada sector deben emitir dentro de los quince días hábiles siguientes a su
+            publicación. Al {formatearFechaLarga(ACTUALIZADO_ANALISIS)} ese plazo seguía corriendo.
+            Hacienda puede, además, ampliar la lista (tercero transitorio de la ley).
           </p>
           <p>
-            Hay además una válvula: si una contingencia impide recibir pagos digitales, se permite el pago
-            en efectivo o con cheque (art. 15), aunque una contingencia no puede justificar el
+            Hay una válvula: si una contingencia impide recibir pagos digitales, se permite el pago en
+            efectivo o con cheque (art. 15), aunque una contingencia no puede justificar el
             incumplimiento de forma permanente o recurrente (art. 16).
           </p>
         </div>
       </Seccion>
 
-      <Seccion id="no-trae" titulo="Lo que la iniciativa no trae">
+      <Seccion id="no-trae" titulo="Lo que la ley no trae">
         <div className="prosa">
           <ul>
             <li>Una prohibición general del efectivo.</li>
@@ -134,12 +146,12 @@ export function CuerpoEconomiaDigital() {
             El <Link href="/limites-efectivo">artículo 32 de la LFPIORPI</Link> ya prohíbe liquidar en
             efectivo ciertas operaciones por encima de un monto —inmuebles, vehículos, joyería, relojes y
             obras de arte, entre otras—, medido en UMA y con el IVA incluido. La Ley de Economía Digital
-            no lo reforma ni lo menciona.
+            no lo reforma ni lo menciona. El Acuerdo 177/2026 tampoco.
           </p>
           <p>
-            Si se aprobara y Hacienda designara un sector, las dos reglas convivirían: el artículo 32
-            seguiría fijando su límite, y en ese sector el pago digital podría ser la única vía incluso
-            por debajo de él. En la práctica, te obligaría la más estricta de las dos.
+            Las dos reglas conviven: el artículo 32 sigue fijando su límite, y en un sector señalado el
+            pago digital podrá ser la única vía, según lo dispongan sus reglas, incluso por debajo de él.
+            En la práctica, te obliga la más estricta de las dos.
           </p>
           <p>
             Y hay algo que no depende de cómo te paguen: <strong>identificar al cliente y presentar aviso</strong>{' '}
@@ -160,13 +172,13 @@ export function CuerpoEconomiaDigital() {
       <Seccion
         id="repatriacion"
         titulo="Otra pieza del paquete: repatriar al 7.5 %"
-        descripcion="Iniciativa de Ley de Ingresos 2027, transitorio vigésimo tercero."
+        descripcion="Ley de Ingresos 2027, transitorio vigésimo tercero."
       >
         <div className="prosa">
           <p>
-            La Ley de Ingresos propone que quien tenga recursos de procedencia lícita mantenidos en el
-            extranjero hasta el {formatearFechaLarga(REPATRIACION.mantenidosHasta)} pueda traerlos
-            pagando ISR al <strong>{porcentaje(REPATRIACION.tasa)}</strong>, sin deducciones, con estas
+            La Ley de Ingresos permite que quien tenga recursos de procedencia lícita mantenidos en el
+            extranjero hasta el {formatearFechaLarga(REPATRIACION.mantenidosHasta)} los traiga pagando
+            ISR al <strong>{porcentaje(REPATRIACION.tasa)}</strong>, sin deducciones, con estas
             condiciones:
           </p>
           <ul>
@@ -181,20 +193,33 @@ export function CuerpoEconomiaDigital() {
               la CNBV.
             </li>
           </ul>
-          <p>
-            El texto limita el beneficio a recursos «de procedencia lícita», pero no crea un
-            procedimiento propio para acreditarlo. Por eso pesa la última condición: el dinero entra por
-            instituciones financieras que tienen sus propias obligaciones de prevención de lavado, y
-            nada en el transitorio las suspende. Pagar el 7.5 % es un trato fiscal, no una constancia de
-            origen lícito.
-          </p>
+          <p>Y en materia de lavado, el texto publicado es expreso:</p>
+          <ul>
+            <li>
+              Los bancos y casas de bolsa deben aplicar <strong>de manera estricta</strong> sus medidas de
+              prevención a los clientes que se acojan al beneficio.
+            </li>
+            <li>
+              No aplica a recursos de actividades ilícitas, y quien lo use debe{' '}
+              <strong>acreditar el origen lícito</strong> cuando la autoridad fiscal lo requiera.
+            </li>
+            <li>
+              No aplica a recursos provenientes de jurisdicciones en las listas de alto riesgo o de mayor
+              monitoreo del GAFI.
+            </li>
+            <li>
+              Pagar el {porcentaje(REPATRIACION.tasa)} no es un reconocimiento de la autoridad sobre el
+              origen lícito del dinero.
+            </li>
+          </ul>
+          <p>Hay además exclusiones por situación fiscal o penal: conviene leer la fracción V completa.</p>
         </div>
       </Seccion>
 
       <Seccion id="cifras" titulo="Las cifras detrás">
         <div className="prosa">
           <p>
-            La exposición de motivos se apoya en la Encuesta Nacional de Inclusión Financiera 2024. Entre{' '}
+            La exposición de motivos de la iniciativa se apoya en la Encuesta Nacional de Inclusión Financiera 2024. Entre{' '}
             {ENIF.periodo}, el efectivo como medio de pago más frecuente en compras de{' '}
             {pesos(ENIF.montoCompra)} o menos bajó de{' '}
             <strong>{porcentaje(ENIF.efectivoFrecuente.antes)}</strong> a{' '}
@@ -203,7 +228,7 @@ export function CuerpoEconomiaDigital() {
             {porcentaje(ENIF.transferenciasYApps.despues)}.
           </p>
           <p>
-            La propia iniciativa lo resume en una línea: la brecha no está en la infraestructura, sino en
+            La iniciativa lo resume en una línea: la brecha no está en la infraestructura, sino en
             la adopción. Casi todos tienen ya una tarjeta o un teléfono con el que pagar; lo que no ha
             cambiado es la costumbre.
           </p>

@@ -27,6 +27,8 @@ const EXCEPCIONES = new Map([
   // Es la revisión de escritorio de los PROVEEDORES de software, un trabajo
   // distinto del contraste del corpus legal. Sube cuando se vuelvan a mirar.
   ['FECHA_REVISION_SOFTWARE', 'revisión de proveedores, no del corpus'],
+  // Dice cuándo cambió el TEXTO de los análisis (otras leyes, no el corpus).
+  ['ACTUALIZADO_ANALISIS', 'fecha de cambio de los análisis, no de revisión'],
 ]);
 
 /** Nombres que prometen «esto se revisó tal día». */

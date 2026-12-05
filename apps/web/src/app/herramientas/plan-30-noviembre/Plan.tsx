@@ -54,7 +54,7 @@ const HITOS_ACOTADOS: Record<string, readonly string[]> = {
 /**
  * Lo que hay que tener resuelto ANTES de que corra cualquier plazo, cuando el
  * usuario todavía no está en el padrón. No llevan fecha: la obligación de
- * darse de alta no espera al 30 de noviembre, corre desde que se realiza la
+ * darse de alta no depende del Acuerdo, corre desde que se realiza la
  * actividad. Ponerles una fecha sería inventarla.
  */
 const PREVIOS_SIN_ALTA = ['alta-sppld', 'representante-cumplimiento'];
@@ -228,7 +228,7 @@ export function Plan() {
         />
       ) : (
         <section aria-live="polite" className="imprimible flex flex-col gap-6">
-          <EncabezadoImpresion titulo="Plan hacia el 30 de noviembre de 2026" />
+          <EncabezadoImpresion titulo="Plan del Acuerdo 115/2026" />
 
           <p className="text-[var(--color-tinta-suave)]">
             Plan para <strong>{nombreActividad(actividad)}</strong>
