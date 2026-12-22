@@ -121,6 +121,24 @@ export const FUENTES: readonly FuenteOficial[] = [
     fechaPublicacion: '2026-11-27',
   },
   {
+    id: 'shcp-nota-pago-digital-2026',
+    nombre: 'Nota informativa de la SHCP y la ATDT sobre pagos digitales en gasolineras y peajes',
+    emisor: 'SHCP',
+    url: 'https://www.gob.mx/shcp/prensa/325390',
+    descripcion:
+      'Comunicado del 28 de noviembre de 2026: el efectivo no se elimina el 18 de diciembre y la adopción será gradual a lo largo de 2027.',
+    fechaPublicacion: '2026-11-28',
+  },
+  {
+    id: 'gafi-mer-mexico-2026',
+    nombre: 'Informe de Evaluación Mutua de México 2026 (GAFI/GAFILAT)',
+    emisor: 'Otro',
+    url: 'https://www.fatf-gafi.org/en/publications/Mutualevaluations/mexico-mer-2026.html',
+    descripcion:
+      'Publicado el 17 de diciembre de 2026. Calificaciones de cumplimiento técnico y de efectividad del régimen antilavado de México.',
+    fechaPublicacion: '2026-12-17',
+  },
+  {
     id: 'inegi-uma',
     nombre: 'Unidad de Medida y Actualización (UMA) — INEGI',
     emisor: 'INEGI',

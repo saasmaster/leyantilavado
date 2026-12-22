@@ -62,7 +62,7 @@ export const PUBLICACION = {
 } as const;
 
 /** Día en que los análisis se contrastaron con los textos publicados. */
-export const ACTUALIZADO_ANALISIS = '2026-12-04';
+export const ACTUALIZADO_ANALISIS = '2026-12-21';
 
 /* ── RESICO: 2026 y 2027 ──────────────────────────────────────────────────── */
 

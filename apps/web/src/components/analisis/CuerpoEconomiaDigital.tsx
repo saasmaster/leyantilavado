@@ -114,8 +114,11 @@ export function CuerpoEconomiaDigital() {
             <strong>Esto no quita todavía el efectivo en gasolineras ni casetas.</strong> El propio
             acuerdo remite las condiciones, los mecanismos y los plazos a disposiciones generales que las
             autoridades de cada sector deben emitir dentro de los quince días hábiles siguientes a su
-            publicación. Al {formatearFechaLarga(ACTUALIZADO_ANALISIS)} ese plazo seguía corriendo.
-            Hacienda puede, además, ampliar la lista (tercero transitorio de la ley).
+            publicación, plazo que corrió hasta el 18 de diciembre. El 28 de noviembre la SHCP y la
+            Agencia de Transformación Digital aclararon que el efectivo{' '}
+            <strong>no se elimina el 18 de diciembre</strong>: habrá planes graduales a lo largo de 2027.
+            Al {formatearFechaLarga(ACTUALIZADO_ANALISIS)} no localizamos las disposiciones de sector
+            publicadas. Hacienda puede, además, ampliar la lista (tercero transitorio de la ley).
           </p>
           <p>
             Hay una válvula: si una contingencia impide recibir pagos digitales, se permite el pago en

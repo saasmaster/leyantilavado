@@ -12,6 +12,36 @@ import type { EntradaActualizacion } from './tipos';
  */
 const ENTRADAS: readonly EntradaActualizacion[] = [
   {
+    id: 'gafi-evaluacion-mutua-mexico',
+    fecha: '2026-12-17',
+    tipo: 'criterio',
+    titulo: 'Se publica la Evaluación Mutua de México: la supervisión de actividades vulnerables sale con efectividad baja',
+    resumen:
+      'El GAFI y el GAFILAT publicaron el informe de México el 17 de diciembre de 2026. No cambia ningún artículo de la Ley Antilavado, pero apunta a dónde se endurecerá la supervisión.',
+    impacto: [
+      'La página del GAFI muestra efectividad baja en cuatro de los once resultados inmediatos, entre ellos la supervisión y las medidas preventivas de las actividades vulnerables (RI.4) y la transparencia del beneficiario controlador (RI.5).',
+      'El informe reporta seguimiento intensificado (lo recogen despachos y la prensa; confirmarlo en el texto del informe). Es una lectura de terceros, no un cambio de obligaciones.',
+      'Ningún umbral, plazo ni obligación de la LFPIORPI cambia con el informe.',
+    ],
+    fuenteId: 'gafi-mer-mexico-2026',
+    paginasAfectadas: [{ etiqueta: 'Glosario: evaluación mutua', href: '/glosario' }],
+  },
+  {
+    id: 'efectivo-gradual-2027',
+    fecha: '2026-11-28',
+    tipo: 'criterio',
+    titulo: 'Hacienda aclara: el efectivo no se elimina el 18 de diciembre en gasolineras ni casetas',
+    resumen:
+      'La SHCP y la Agencia de Transformación Digital precisaron que el 18 de diciembre vencía el plazo para emitir reglas, no la fecha en que el efectivo deja de aceptarse.',
+    impacto: [
+      'Habrá planes graduales para ambos sectores, y el proceso ocurrirá a lo largo de 2027, empezando por el despliegue de capacidades tecnológicas.',
+      'Al 21 de diciembre de 2026 no localizamos las disposiciones de sector publicadas.',
+      'Los límites de efectivo del artículo 32 de la Ley Antilavado no cambian.',
+    ],
+    fuenteId: 'shcp-nota-pago-digital-2026',
+    paginasAfectadas: [{ etiqueta: 'Ley de Economía Digital', href: '/analisis/ley-economia-digital-efectivo' }],
+  },
+  {
     id: 'acuerdo-115-en-vigor',
     fecha: '2026-11-30',
     tipo: 'reglas',

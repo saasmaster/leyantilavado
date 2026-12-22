@@ -395,7 +395,7 @@ export const GLOSARIO: readonly TerminoGlosario[] = [
     definicion:
       'Revisión periódica que GAFI y GAFILAT hacen del marco PLD/FT de un país y, sobre todo, de su efectividad real.',
     matiz:
-      'Sus resultados explican buena parte del endurecimiento normativo mexicano de 2025 y 2026: cuando una evaluación señala deficiencias, la respuesta suele ser una reforma.',
+      'Sus resultados explican buena parte del endurecimiento normativo mexicano de 2025 y 2026: cuando una evaluación señala deficiencias, la respuesta suele ser una reforma. El informe de México se publicó el 17 de diciembre de 2026 y marca efectividad baja en la supervisión de actividades vulnerables.',
     disposicion: 'Metodología de evaluación mutua del GAFI',
     relacionados: ['gafi', 'gafilat'],
   },

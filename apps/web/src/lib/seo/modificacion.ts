@@ -7,7 +7,7 @@ import { ACTIVIDADES_CON_PAGINA } from '@/content/cambios-por-actividad';
 const CAMBIO_RESOLUCIONES_UIF = '2026-10-04';
 /** 3-nov-2026: estado de la votación del Paquete Económico y comunicado 80 de la UIF. */
 const CAMBIO_VOTACIONES = '2026-11-03';
-const CAMBIO_PUBLICACION_2027 = '2026-12-04';
+const CAMBIO_PUBLICACION_2027 = '2026-12-21';
 
 /* ────────────────────────────────────────────────────────────────────────────
  * Una sola respuesta a «cuándo cambió esta página».

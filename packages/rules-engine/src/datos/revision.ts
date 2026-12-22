@@ -108,6 +108,16 @@
  *
  * Antes: 2026-09-05.
  *
+ * 2026-12-21, segunda revisión de diciembre (el corpus no cambia):
+ *
+ * - Informe de Evaluación Mutua de México (GAFI/GAFILAT) publicado el 17-dic.
+ * - Nota informativa SHCP/ATDT del 28-nov: el efectivo sigue en gasolineras y
+ *   peajes; adopción gradual en 2027. Al 21-dic no localizamos las reglas de
+ *   sector (el plazo de quince días hábiles corrió hasta el 18-dic).
+ * - Sin RMF 2027 ni reglas del SAT para el IVA al 7 %; sin convocatoria de
+ *   certificación de la UIF (anunciada para 2027). Portal SPPLD: sin avisos
+ *   nuevos desde 2025.
+ *
  * 2026-12-04, revisión de novedades desde el 3-nov (el corpus no cambia):
  *
  * - LFPIORPI.doc (49f53d224796a121), Reglamento (03c905fd70ba8308) y los
@@ -121,7 +131,7 @@
  *   177/2026, leído en el PDF de la edición matutina). Ninguno reforma la
  *   LFPIORPI.
  */
-export const ULTIMA_REVISION = '2026-12-04';
+export const ULTIMA_REVISION = '2026-12-21';
 
 /**
  * Fecha en que cambió por última vez algún dato del corpus.
